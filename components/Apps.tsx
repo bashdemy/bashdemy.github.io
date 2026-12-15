@@ -245,23 +245,20 @@ const Apps = ({ id, locale }: AppsProps) => {
           )}
         </ScrollReveal>
 
-        {/* Quiet, optional project availability note */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 rounded-xl border border-theme-border/70 bg-white/65 px-5 py-3.5 text-center text-sm text-theme-secondary backdrop-blur-xs">
-          <span className="font-body">{appCopy.projectInviteLead}</span>
-          <MagneticButton
-            as="a"
+        {/* Quiet, unboxed project availability note */}
+        <p className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-theme-secondary font-body">
+          <span>{appCopy.projectInviteLead}</span>
+          <a
             href="#contact"
-            strength={0.25}
-            maxOffset={6}
-            className="group inline-flex items-center gap-1.5 rounded-full border border-theme-primary/25 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-theme-accent shadow-2xs transition-colors hover:border-theme-primary/50 hover:text-theme-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 font-heading"
+            className="group inline-flex items-center gap-1 font-semibold text-theme-accent underline decoration-theme-primary/35 underline-offset-4 transition-colors hover:text-theme-primary hover:decoration-theme-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 rounded-xs font-heading"
           >
             <span>{appCopy.projectInviteCta}</span>
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
-          </MagneticButton>
-        </div>
+          </a>
+        </p>
       </div>
     </section>
   );

@@ -113,14 +113,14 @@ function DissolveInput({
 
   return (
     <div
-      className={`relative flex items-center rounded-xl border transition-all duration-300 bg-white/80 backdrop-blur-sm shadow-xs ${
+      className={`relative flex items-center border-b transition-colors duration-300 bg-transparent ${
         isClearingGlow
-          ? "border-theme-primary/60 ring-2 ring-theme-primary/15"
-          : "border-theme-border focus-within:border-theme-primary/60 focus-within:ring-2 focus-within:ring-theme-primary/15"
+          ? "border-theme-primary"
+          : "border-theme-border focus-within:border-theme-primary"
       } ${className}`}
     >
       <Search
-        className="pointer-events-none absolute left-3.5 h-4 w-4 text-theme-muted"
+        className="pointer-events-none absolute left-1 h-4 w-4 text-theme-muted"
         aria-hidden="true"
       />
 
@@ -137,14 +137,14 @@ function DissolveInput({
         }}
         placeholder={dissolvingChars.length > 0 ? "" : placeholder}
         aria-label={ariaLabel || placeholder}
-        className="w-full bg-transparent py-2.5 pl-10 pr-10 text-sm text-theme-primary placeholder:text-theme-muted/75 focus:outline-none font-body"
+        className="w-full bg-transparent py-2 pl-7 pr-8 text-sm text-theme-primary placeholder:text-theme-muted/75 focus:outline-none font-body"
       />
 
       {/* Dissolving text & shimmer dust overlay */}
       {dissolvingChars.length > 0 && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-10 right-10 flex items-center overflow-visible text-sm text-theme-primary font-body"
+          className="pointer-events-none absolute inset-y-0 left-7 right-8 flex items-center overflow-visible text-sm text-theme-primary font-body"
         >
           <span className="inline-flex items-center whitespace-pre">
             {dissolvingChars.map(item => (

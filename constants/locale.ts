@@ -26,11 +26,7 @@ export const LOCALE_COPY = {
       title: "Bazhena Dementyeva",
       subtitle: 'Pronounced with "zh" as in "genre";\nMaria also works.',
       role: "Senior Software Engineer",
-      roleSwaps: [
-        "Senior Software Engineer",
-        "Full-Stack Developer",
-        "Open to select web projects",
-      ],
+      roleSwaps: ["Senior Software Engineer", "Full-Stack Developer"],
       location: "Sydney, Australia • She/Her",
       professionalIdentity:
         "At work I go by Bazhena Dementyeva. I also answer to Maria Dementyeva or Maria Demy, and online I'm bashdemy.",
@@ -175,11 +171,7 @@ export const LOCALE_COPY = {
       title: "Бажена Дементьева",
       subtitle: 'Звук "ж" как в "жанр".\nМожно просто Мария.',
       role: "Старший инженер-программист",
-      roleSwaps: [
-        "Старший инженер-программист",
-        "Full-Stack разработчик",
-        "Открыта к веб-проектам",
-      ],
+      roleSwaps: ["Старший инженер-программист", "Full-Stack разработчик"],
       location: "Сидней, Австралия • she/her",
       professionalIdentity:
         "По работе я Бажена Дементьева. Отзываюсь на Марию Дементьеву и Maria Demy, а онлайн я — bashdemy.",

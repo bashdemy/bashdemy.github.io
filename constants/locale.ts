@@ -18,8 +18,8 @@ export const LOCALE_COPY = {
       collapse: "Collapse",
       techStack: "Tech Stack",
       or: "or",
-      highlights: "Highlights",
-      flavorTags: "Flavor Tags",
+      highlights: "What it does",
+      flavorTags: "Tags",
       liveAt: "Live at",
     },
     about: {
@@ -28,32 +28,32 @@ export const LOCALE_COPY = {
       role: "Senior Software Engineer",
       roleSwaps: [
         "Senior Software Engineer",
-        "Full-Stack Product Builder",
-        "Web, Backend & Mobile Systems",
+        "Full-Stack Developer",
+        "Open to select web projects",
       ],
       location: "Sydney, Australia • She/Her",
       professionalIdentity:
-        "Professionally, I go by Bazhena Dementyeva. I also respond to Maria Dementyeva or Maria Demy, and online I'm bashdemy.",
+        "At work I go by Bazhena Dementyeva. I also answer to Maria Dementyeva or Maria Demy, and online I'm bashdemy.",
       cardTitle: "About",
       skillsTitle: "Skills & Technologies",
-      professionalIdentityLabel: "Professional Identity",
-      strengthsTitle: "Key Strengths",
+      professionalIdentityLabel: "Names",
+      strengthsTitle: "How I work",
       ctaContact: "Contact me",
       ctaContactHover: "Say hello",
       ctaExperience: "View experience",
       ctaExperienceHover: "Explore work",
       strengths: undefined,
       intro: [
-        "I’m Bazhena Dementyeva, a senior software engineer in Sydney building web, backend and mobile products. I bring full-stack experience across product teams, startup environments and production systems, taking user problems from discovery to shipped implementation.",
-        "My recent work spans TypeScript, Node.js, GraphQL, React Native, Go, PostgreSQL, and microservices. I also bring experience in React, Next.js, Java Spring Boot, AWS, CI/CD, and workflow automation.",
-        "I care about reliable delivery, readable systems, and the kind of team culture where people can do good work without needing to perform confidence all day.",
+        "I’m Bazhena Dementyeva, a Sydney-based senior software engineer working across web, backend, and mobile. Most of my career has been in startups and product teams—figuring out what actually needs to be built and getting it into production cleanly.",
+        "Day to day I work mostly with TypeScript, Node.js, GraphQL, React Native, Go, and PostgreSQL, alongside React, Next.js, Spring Boot, AWS, and GCP.",
+        "Outside my day job, I also design and build websites for small businesses, studios, and founders. I care about reliable code, readable systems, and team cultures where people can do good work without performing confidence all day.",
       ],
     },
     apps: {
       section: {
         title: "Experience & Projects",
         subtitle:
-          "Selected roles, client work, education, and technical projects.",
+          "Engineering roles, client websites, and university projects.",
       },
       categories: {
         all: "All",
@@ -75,8 +75,11 @@ export const LOCALE_COPY = {
       resumeOrbit: "Resume orbit",
       prevProject: "Previous project",
       nextProject: "Next project",
-      noResults: "No projects match the selected filter.",
+      noResults: "No projects match that filter.",
       resetFilters: "Show all projects",
+      projectInviteLead:
+        "Have a website or product idea? I take on select client projects on the side.",
+      projectInviteCta: "Get in touch",
       statuses: {
         Production: "Production",
         Completed: "Completed",
@@ -93,16 +96,16 @@ export const LOCALE_COPY = {
       section: {
         title: "Contact",
         subtitle:
-          "Open to engineering roles, technical collaborations, and women-in-tech community work.",
+          "Always happy to chat about client websites, side projects, engineering collaborations, or women-in-tech events.",
       },
       cards: {
         linkedin: {
           title: "LinkedIn",
-          subtitle: "work and professional updates",
+          subtitle: "work, projects, and DMs",
         },
         github: {
           title: "GitHub",
-          subtitle: "code, experiments, and projects",
+          subtitle: "code and side projects",
         },
         substack: {
           title: "Substack",
@@ -114,7 +117,7 @@ export const LOCALE_COPY = {
         },
         herTechCircle: {
           title: "Her Tech Circle",
-          subtitle: "you can always find me at one of the Sydney events",
+          subtitle: "you can usually find me at the Sydney events",
         },
       },
     },
@@ -165,9 +168,9 @@ export const LOCALE_COPY = {
       collapse: "Свернуть",
       techStack: "Технологии",
       or: "или",
-      highlights: "Главное",
+      highlights: "Что внутри",
       flavorTags: "Теги",
-      liveAt: "Доступно на",
+      liveAt: "Ссылка",
     },
     about: {
       title: "Бажена Дементьева",
@@ -175,36 +178,36 @@ export const LOCALE_COPY = {
       role: "Старший инженер-программист",
       roleSwaps: [
         "Старший инженер-программист",
-        "Full-Stack продуктовый инженер",
-        "Веб, backend и мобильные системы",
+        "Full-Stack разработчик",
+        "Открыта к веб-проектам",
       ],
       location: "Сидней, Австралия • she/her",
       professionalIdentity:
         "По работе я Бажена Дементьева. Отзываюсь на Марию Дементьеву и Maria Demy, а онлайн я — bashdemy.",
       cardTitle: "Обо мне",
       skillsTitle: "Навыки и технологии",
-      professionalIdentityLabel: "Профессиональное имя",
-      strengthsTitle: "Сильные стороны",
+      professionalIdentityLabel: "Имена",
+      strengthsTitle: "Как я работаю",
       ctaContact: "Связаться",
       ctaContactHover: "Написать",
       ctaExperience: "Посмотреть опыт",
       ctaExperienceHover: "Смотреть работы",
       strengths: [
-        "Думаю системно и руками довожу архитектуру до простых решений.",
-        "Люблю автоматизировать рутину и упрощать процессы для команд.",
-        "Умею общаться с пользователями и переводить боль в задачи.",
-        "Веду инициативы по инклюзивности и поддержке женщин в ИТ.",
+        "Довожу задачи от идеи до продакшна без лишней сложности.",
+        "Люблю автоматизировать рутину и делать процессы проще.",
+        "Спокойно разбираюсь в нечётких требованиях и напрямую общаюсь с пользователями.",
+        "Участвую в комьюнити и помогаю организовывать ивенты для женщин в ИТ.",
       ],
       intro: [
-        "Инженер-программист с full-stack опытом в продуктовых командах, стартапах и продакшн-системах. Мне интересны задачи, где понятная пользовательская проблема встречается с аккуратной инженерией.",
-        "Последний опыт включает TypeScript, Node.js, GraphQL, React Native, Go, PostgreSQL и микросервисы. Также работаю с React, Next.js, Java Spring Boot, AWS, CI/CD и автоматизацией процессов.",
-        "Ценю надежную поставку, читаемые системы и командную культуру, где людям не нужно постоянно изображать уверенность, чтобы хорошо работать.",
+        "Я Бажена Дементьева, старший разработчик в Сиднее. Работаю с вебом, бэкендом и мобильными приложениями — в основном в стартапах и продуктовых командах.",
+        "В последние годы чаще всего пишу на TypeScript, Node.js, GraphQL, React Native, Go и PostgreSQL; также работала с React, Next.js, Java Spring Boot, AWS и GCP.",
+        "Помимо основной работы, делаю сайты на заказ для небольших студий, проектов и фаундеров. Ценю надежный код, понятные системы и команды, где не нужно постоянно изображать уверенность, чтобы хорошо работать.",
       ],
     },
     apps: {
       section: {
         title: "Опыт и проекты",
-        subtitle: "Роли, клиентские проекты, образование и технические работы.",
+        subtitle: "Работа, клиентские сайты и учебные проекты.",
       },
       categories: {
         all: "Все",
@@ -228,6 +231,9 @@ export const LOCALE_COPY = {
       nextProject: "Следующий проект",
       noResults: "Нет проектов по выбранному фильтру.",
       resetFilters: "Показать все",
+      projectInviteLead:
+        "Нужен сайт или есть идея проекта? Периодически беру интересные клиентские заказы.",
+      projectInviteCta: "Написать мне",
       statuses: {
         Production: "Продакшн",
         Completed: "Завершено",
@@ -247,11 +253,14 @@ export const LOCALE_COPY = {
       section: {
         title: "Связаться",
         subtitle:
-          "Открыта к инженерным ролям, техническим коллаборациям и инициативам для женщин в ИТ.",
+          "Пишите, если нужен сайт, есть идея совместного проекта или повод увидеться на ивентах для женщин в ИТ.",
       },
       cards: {
-        linkedin: { title: "LinkedIn", subtitle: "по работе" },
-        github: { title: "GitHub", subtitle: "код и проекты" },
+        linkedin: {
+          title: "LinkedIn",
+          subtitle: "работа, проекты и сообщения",
+        },
+        github: { title: "GitHub", subtitle: "код и пет-проекты" },
         substack: { title: "Substack", subtitle: "эссе и заметки" },
         instagram: {
           title: "Instagram",

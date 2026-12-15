@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Columns3, Orbit, X } from "lucide-react";
+import { ArrowRight, Columns3, Orbit, X } from "lucide-react";
 import DissolveInput from "@/components/ui/DissolveInput";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionIntro from "@/components/ui/SectionIntro";
@@ -244,6 +244,18 @@ const Apps = ({ id, locale }: AppsProps) => {
             </div>
           )}
         </ScrollReveal>
+
+        {/* Quiet, optional project availability note */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-theme-border/70 bg-white/60 px-5 py-3.5 text-center text-sm text-theme-secondary backdrop-blur-xs">
+          <span className="font-body">{appCopy.projectInviteLead}</span>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1 font-semibold text-theme-accent transition-colors hover:text-theme-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 rounded-xs font-heading"
+          >
+            <span>{appCopy.projectInviteCta}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

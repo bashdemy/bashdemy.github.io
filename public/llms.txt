@@ -10,14 +10,15 @@ Role: Senior Software Engineer
 
 ## Public Summary
 
-Bazhena Dementyeva (also known as Maria Dementyeva, Maria Demy and bashdemy) is a Sydney-based senior software engineer with full-stack experience across product teams, startups and production systems. Her work spans digital healthcare, workflow automation and client websites. She brings experience in taking product problems from discovery to shipped implementation, backend and API development, web and mobile delivery, cloud infrastructure and CI/CD.
+Bazhena Dementyeva (also known as Maria Dementyeva, Maria Demy and bashdemy) is a Sydney-based senior software engineer working across web, backend and mobile products in startups and product teams. Alongside her day job, she also designs and builds websites for small businesses, studios and founders.
 
 ## Selected Experience
 
-- Eucalyptus: engineering on digital healthcare products across web, backend and mobile systems, supporting patient and clinician experiences. Listed technologies include TypeScript, Node.js, GraphQL, React Native, PostgreSQL, Go, microservices and GCP.
-- COSHA:ENERGY: designed and built an editorial website for a bespoke massage and bodywork studio with React, TypeScript, Vite, Tailwind CSS, and Framer Motion (https://coshaenergy.com/).
-- Workflow86: workflow automation platform for business operations.
-- Sonia Kania Photography: designed and built a photography portfolio and booking website with Next.js and TypeScript.
+- Eucalyptus: web, backend and mobile engineering on digital healthcare products used by patients and clinicians (TypeScript, Node.js, GraphQL, React Native, PostgreSQL, Go, microservices, GCP).
+- COSHA:ENERGY: website for a massage studio with 60/90-minute service toggles, gift certificates, digital loyalty card and Telegram/Instagram booking (https://coshaenergy.com/).
+- Workflow86: product engineering on a workflow automation platform for operations teams.
+- Sonia Kania Photography: portfolio and booking website for a Sydney photographer built with Next.js and TypeScript (https://soniakania.com).
+- Elm & Stone Consulting: website for a technical R&D consultancy (https://elmandstone.com.au/).
 - UNSW: Master of Information Technology specialising in Artificial Intelligence, listed as in progress; do not describe this degree as completed.
 
 ## Portfolio Sources

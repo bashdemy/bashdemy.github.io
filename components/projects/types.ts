@@ -47,7 +47,7 @@ export const APPS_DATA: AppData[] = [
     id: 5,
     title: "Eucalyptus",
     description:
-      "Engineering work on digital healthcare products across web, backend, and mobile systems, with a focus on dependable patient and clinician experiences.",
+      "Building web, backend, and mobile features for digital healthcare products used by patients and clinicians.",
     stack: [
       "TypeScript",
       "Node.js",
@@ -70,7 +70,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Инженерная работа над цифровыми медицинскими продуктами: веб, backend и мобильные системы с фокусом на надежный опыт для пациентов и клиницистов.",
+          "Разрабатываю веб-, бэкенд- и мобильные функции для цифровых медицинских продуктов, которыми пользуются пациенты и врачи.",
         stack: [
           "TypeScript",
           "Node.js",
@@ -95,7 +95,7 @@ export const APPS_DATA: AppData[] = [
     id: 9,
     title: "COSHA:ENERGY",
     description:
-      "Designed and built an editorial website for COSHA:ENERGY, a bespoke massage and bodywork studio, featuring smooth scroll motion, interactive service duration toggles, a digital guest loyalty card, gift certificates, and a guided booking flow.",
+      "Website for COSHA:ENERGY, a massage studio. Built the services menu with 60/90-minute toggles, gift certificates, a digital loyalty card, and booking via Telegram and Instagram.",
     stack: [
       "React",
       "TypeScript",
@@ -114,7 +114,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Дизайн и разработка editorial-сайта для студии авторского массажа COSHA:ENERGY: плавная прокрутка и параллакс, интерактивный каталог услуг с переключением длительности, карта гостя, подарочные сертификаты и удобная запись.",
+          "Сайт для студии авторского массажа COSHA:ENERGY: каталог услуг с переключением 60/90 минут, подарочные сертификаты, карта гостя и запись через Telegram и Instagram.",
         stack: [
           "React",
           "TypeScript",
@@ -159,7 +159,7 @@ export const APPS_DATA: AppData[] = [
     id: 7,
     title: "Sonia Kania Photography",
     description:
-      "Designed and built a photography portfolio and booking website for Sonia Kania, shaping the visual system, image-led gallery experience, service pages, and contact flow for a small creative business.",
+      "Portfolio and booking website for Sydney photographer Sonia Kania—photo galleries, service pages, and an enquiry flow.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -178,7 +178,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Дизайн и разработка портфолио и сайта для бронирования съемок Sonia Kania: визуальная система, галереи, страницы услуг и контактный сценарий для небольшого творческого бизнеса.",
+          "Портфолио и сайт для записи к сиднейскому фотографу Sonia Kania: фотогалереи, страницы услуг и форма заявки.",
         stack: [
           "Next.js",
           "TypeScript",
@@ -196,7 +196,7 @@ export const APPS_DATA: AppData[] = [
     id: 8,
     title: "Elm & Stone Consulting",
     description:
-      "Designing and building a website for Elm & Stone Consulting, a technical R&D consultancy supporting validation planning, R&D Tax Incentive evidence, protocol review, and technical documentation for science-driven businesses.",
+      "Website for Elm & Stone Consulting, a technical R&D consultancy helping science-focused teams with validation planning and R&D documentation.",
     stack: [
       "React",
       "TypeScript",
@@ -216,7 +216,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Дизайн и разработка сайта для Elm & Stone Consulting, технической R&D-консалтинговой компании в области validation planning, R&D Tax Incentive evidence, protocol review и технической документации для science-driven бизнеса.",
+          "Сайт для Elm & Stone Consulting — технического R&D-консалтинга, который помогает научным и продуктовым командам с валидацией и документацией.",
         stack: [
           "React",
           "TypeScript",
@@ -237,7 +237,7 @@ export const APPS_DATA: AppData[] = [
     id: 2,
     title: "Workflow86 (YC W22)",
     description:
-      "Built product features for a workflow automation platform used by operations teams to replace manual business processes with reliable, auditable workflows.",
+      "Product engineering on a workflow automation platform that helps ops teams automate repetitive manual processes.",
     stack: ["React", "Java (Spring Boot)", "AWS", "LangChain", "Microservices"],
     status: "Production",
     statuses: ["Completed", "Production"],
@@ -256,7 +256,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Разрабатывала продуктовые функции для платформы автоматизации рабочих процессов, которая помогает операционным командам заменять ручные процессы надежными workflow.",
+          "Разрабатывала фичи для платформы автоматизации процессов, которая помогает операционным командам избавляться от ручной рутины.",
         stack: [
           "React",
           "Java (Spring Boot)",
@@ -279,7 +279,7 @@ export const APPS_DATA: AppData[] = [
     id: 1,
     title: "Yes Help Network",
     description:
-      "Built a youth-led platform focused on early intervention for Domestic & Family Violence, creating a safe digital home for programs, mentorship, resources, and community support.",
+      "Website for a youth-led non-profit focused on early intervention for Domestic & Family Violence, housing their programs, mentorship info, and support resources.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -304,7 +304,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Разработала молодежную платформу раннего реагирования на домашнее и семейное насилие: безопасное цифровое пространство для программ, наставничества, ресурсов и поддержки сообщества.",
+          "Сайт для молодёжной некоммерческой организации по раннему предотвращению домашнего насилия: программы, наставничество и ресурсы поддержки.",
         stack: [
           "Next.js",
           "TypeScript",
@@ -327,7 +327,7 @@ export const APPS_DATA: AppData[] = [
     id: 3,
     title: "Sydney Trains",
     description:
-      "Data visualisation software built as a university capstone: processed live GTFS feeds and presented insights across maps, charts, and dashboards. Recognised as runner-up for Best Project at the EIS Projects Trade Show.",
+      "University capstone project that turned live Sydney Trains GTFS feeds into maps, charts, and dashboards. Runner-up for Best Project at the EIS Projects Trade Show.",
     stack: [
       "Node.js",
       "JavaScript",
@@ -356,7 +356,7 @@ export const APPS_DATA: AppData[] = [
     translations: {
       ru: {
         description:
-          "Софт для визуализации данных (капстон-проект): обрабатывал live GTFS-потоки и показывал инсайты на картах, графиках и дашбордах. Проект занял второе место на ярмарке EIS Projects.",
+          "Дипломный проект в университете: обрабатывал live GTFS-данные Sydney Trains и показывал их на картах, графиках и дашбордах. Второе место на выставке EIS Projects.",
         extraLinks: [
           {
             label: "Sydney Trains",

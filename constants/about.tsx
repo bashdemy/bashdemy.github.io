@@ -30,36 +30,25 @@ export const SKILLS_DATA: Record<string, string[]> = {
 };
 
 export const STRENGTHS_DATA: ReactElement[] = [
-  <>Full-stack product engineering across web, backend, and mobile surfaces</>,
+  <>Full-stack delivery across web, backend, and mobile apps</>,
   <>
-    Backend delivery with <strong>Spring Boot</strong>, <strong>GraphQL</strong>
-    , <strong>REST APIs</strong>, and service-oriented architecture
+    Backend systems with <strong>Node.js</strong>, <strong>Spring Boot</strong>,{" "}
+    <strong>Go</strong>, <strong>GraphQL</strong>, and REST APIs
   </>,
   <>
-    Reliable frontend work in <strong>React</strong>, <strong>Next.js</strong>,
-    and <strong>React Native</strong>
+    Frontend and mobile work in <strong>React</strong>, <strong>Next.js</strong>
+    , and <strong>React Native</strong>
   </>,
   <>
-    Comfortable taking ambiguous product problems from discovery to shipped
-    implementation
+    Comfortable working through messy requirements and shipping practical
+    solutions in fast-moving teams
   </>,
   <>
-    Startup experience: adaptable, pragmatic, and calm with changing priorities
+    Solid <strong>CI/CD</strong>, cloud infrastructure, database design, and
+    production debugging habits
   </>,
   <>
-    Delivery discipline across <strong>CI/CD</strong>, cloud infrastructure, and
-    production support
-  </>,
-  <>
-    Data-aware engineering, from database design to practical reporting and
-    dashboards
-  </>,
-  <>
-    Clear technical communication with engineers, product teams, and community
-    stakeholders
-  </>,
-  <>
-    Active in women-in-tech communities and thoughtful about inclusive team
-    culture
+    Active in Sydney’s women-in-tech community and keen on collaborative,
+    low-ego teams
   </>,
 ];

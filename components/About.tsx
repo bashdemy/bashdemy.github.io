@@ -21,7 +21,7 @@ const SkillsSection = ({
   const copy = LOCALE_COPY[locale];
 
   return (
-    <Card className="organic-shimmer organic-shimmer-subtle h-full flex flex-col justify-between">
+    <Card className="organic-shimmer organic-shimmer-subtle organic-phase-2 h-full flex flex-col justify-between">
       <div>
         <h3 className="text-2xl font-semibold text-theme-primary mb-6 font-heading">
           {copy.about.skillsTitle}
@@ -72,7 +72,7 @@ const AboutContent = ({ locale }: { locale: Locale }) => {
   const strengths = copy.about.strengths || STRENGTHS_DATA;
 
   return (
-    <Card className="organic-shimmer organic-shimmer-subtle h-full flex flex-col justify-between">
+    <Card className="organic-shimmer organic-shimmer-subtle organic-phase-1 h-full flex flex-col justify-between">
       <div>
         <h3 className="text-2xl font-semibold text-theme-primary mb-6 font-heading">
           {copy.about.cardTitle}
@@ -144,7 +144,7 @@ const About = ({ id, locale }: AboutProps) => {
                   <p className="text-xl font-semibold font-heading min-h-[1.75rem]">
                     <TextStateSwap
                       text={activeRole}
-                      textClassName="shimmer-text-accent"
+                      textClassName="shimmer-text-accent shimmer-phase-b"
                     />
                   </p>
                   <p className="text-sm text-theme-secondary font-body opacity-80">
@@ -155,6 +155,7 @@ const About = ({ id, locale }: AboutProps) => {
                   <MagneticButton
                     as="a"
                     href="#contact"
+                    sheen
                     className="group inline-flex min-h-11 items-center justify-center rounded-md bg-theme-primary px-6 py-3 text-sm font-semibold text-white transition-shadow hover:opacity-95 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
                   >
                     <HoverTextSwap

@@ -69,7 +69,7 @@ const HumanTouch = ({ id, locale }: HumanTouchProps) => {
                   {/* Soft ambient organic shimmer glow behind stack */}
                   <div
                     aria-hidden="true"
-                    className="organic-shimmer pointer-events-none absolute inset-4 rounded-full opacity-55 blur-xl"
+                    className="organic-shimmer organic-phase-3 pointer-events-none absolute inset-4 rounded-full opacity-55 blur-xl"
                   />
 
                   {images.map((image, imgIdx) => {
@@ -169,7 +169,11 @@ const HumanTouch = ({ id, locale }: HumanTouchProps) => {
 
               <div>
                 <h4 className="text-lg font-semibold text-theme-primary mb-3 font-heading">
-                  <TextReveal text={copy.title} shimmer="primary" />
+                  <TextReveal
+                    text={copy.title}
+                    shimmer="primary"
+                    shimmerPhase="c"
+                  />
                 </h4>
                 <div className="max-w-2xl">
                   {copy.body.map((text, idx) => (

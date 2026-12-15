@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import MagneticButton from "@/components/ui/MagneticButton";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Tag from "@/components/ui/Tag";
 import { LOCALE_COPY, Locale } from "@/constants/locale";
@@ -78,7 +79,7 @@ function ImageAccordionGallery({
               }}
               className={`group relative overflow-hidden rounded-2xl border bg-[#fffdfc] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
                 isActive
-                  ? "organic-shimmer organic-shimmer-subtle border-theme-primary/50 shadow-lg shadow-[#9f4f67]/12"
+                  ? "organic-shimmer organic-shimmer-subtle organic-phase-3 border-theme-primary/50 shadow-lg shadow-[#9f4f67]/12"
                   : "border-theme-border/85 shadow-2xs hover:border-theme-primary/45 lg:min-w-[54px]"
               }`}
             >
@@ -116,9 +117,7 @@ function ImageAccordionGallery({
                   {/* Top clean unobstructed preview area */}
                   <div
                     className={`relative h-48 sm:h-56 lg:h-[235px] w-full shrink-0 overflow-hidden border-b border-theme-border/65 ${
-                      logo
-                        ? "bg-gradient-to-br from-[#fbf7f5] via-[#f6ecef] to-[#efe3e8] p-8"
-                        : "bg-[#f6efec]"
+                      logo ? "bg-[#fffdfc]" : "bg-[#f6efec]"
                     }`}
                   >
                     <Image
@@ -127,7 +126,9 @@ function ImageAccordionGallery({
                       fill
                       sizes="(max-width: 1024px) 100vw, 60vw"
                       className={`transition-transform duration-700 ${
-                        logo ? "object-contain p-8" : "object-cover object-top"
+                        logo
+                          ? "object-contain p-8"
+                          : "object-cover object-center"
                       }`}
                     />
                     <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-theme-border/80 bg-[#fffdfc]/92 px-2.5 py-0.5 text-[11px] font-semibold text-theme-accent shadow-xs backdrop-blur-xs font-heading">
@@ -168,24 +169,30 @@ function ImageAccordionGallery({
                         {app.extraLinks && app.extraLinks.length > 0 && (
                           <div className="flex flex-wrap items-center gap-2 shrink-0">
                             {app.extraLinks.map((link, idx) => (
-                              <a
+                              <MagneticButton
                                 key={link.href}
+                                as="a"
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                onClick={e => e.stopPropagation()}
-                                className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
+                                strength={0.26}
+                                maxOffset={6}
+                                sheen={idx === 0}
+                                onClick={(e: React.MouseEvent) =>
+                                  e.stopPropagation()
+                                }
+                                className={`group/cta inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
                                   idx === 0
-                                    ? "bg-theme-primary text-white hover:opacity-90 shadow-2xs"
-                                    : "border border-theme-border bg-white text-theme-primary hover:bg-theme-accent/15"
+                                    ? "bg-theme-primary text-white hover:opacity-95 shadow-2xs"
+                                    : "border border-theme-border bg-white text-theme-primary hover:bg-theme-accent/12"
                                 }`}
                               >
                                 <span>{link.label}</span>
                                 <ArrowUpRight
-                                  className="h-3.5 w-3.5"
+                                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
                                   aria-hidden="true"
                                 />
-                              </a>
+                              </MagneticButton>
                             ))}
                           </div>
                         )}

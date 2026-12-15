@@ -8,6 +8,7 @@ interface SectionIntroProps {
   className?: string;
   subtitleClassName?: string;
   shimmerTitle?: boolean;
+  shimmerPhase?: "a" | "b" | "c";
   immediate?: boolean;
 }
 
@@ -19,6 +20,7 @@ function SectionIntro({
   className = "",
   subtitleClassName = "",
   shimmerTitle = false,
+  shimmerPhase = "a",
   immediate = false,
 }: SectionIntroProps) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
@@ -45,6 +47,7 @@ function SectionIntro({
         <TextReveal
           text={title}
           shimmer={shimmerTitle ? "primary" : "none"}
+          shimmerPhase={shimmerPhase}
           immediate={immediate}
           staggerMs={55}
         />

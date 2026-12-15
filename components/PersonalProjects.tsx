@@ -136,10 +136,18 @@ const PersonalProjects = ({ id, locale }: PersonalProjectsProps) => {
               delayMs={idx * 120}
               className="h-full"
             >
-              <Card className="organic-shimmer organic-shimmer-subtle h-full p-8 shadow-lg shadow-theme-border/40 border border-theme-border/80 bg-theme-background/80 backdrop-blur">
+              <Card
+                className={`organic-shimmer organic-shimmer-subtle ${
+                  idx % 2 === 0 ? "organic-phase-2" : "organic-phase-3"
+                } h-full p-8 shadow-lg shadow-theme-border/40 border border-theme-border/80 bg-theme-background/80 backdrop-blur`}
+              >
                 <div className="flex flex-col gap-6 h-full">
                   <div>
-                    <p className="text-sm uppercase tracking-wide font-semibold font-heading shimmer-text-accent inline-block">
+                    <p
+                      className={`text-sm uppercase tracking-wide font-semibold font-heading shimmer-text-accent ${
+                        idx % 2 === 0 ? "shimmer-phase-b" : "shimmer-phase-c"
+                      } inline-block`}
+                    >
                       {project.eyebrow}
                     </p>
                     <h3 className="mt-2 text-2xl font-semibold text-theme-primary font-heading">
@@ -194,11 +202,12 @@ const PersonalProjects = ({ id, locale }: PersonalProjectsProps) => {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-theme-primary px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
+                      sheen
+                      className="group inline-flex items-center justify-center gap-2 rounded-md bg-theme-primary px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
                       aria-label={project.linkLabel}
                     >
                       {project.linkLabel}
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </MagneticButton>
                   </div>
                 </div>

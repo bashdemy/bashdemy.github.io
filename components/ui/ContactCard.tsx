@@ -27,10 +27,10 @@ function ContactCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
-        className="flex min-h-28 items-start space-x-4 rounded-xl border border-theme-border/50 p-5 transition-all duration-300 hover:border-theme-primary hover:bg-theme-background-alt sm:p-6 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
+        className="flex min-h-28 items-start space-x-4 rounded-xl border border-theme-border/50 p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-theme-primary/70 hover:bg-theme-background-alt hover:shadow-md active:scale-[0.99] sm:p-6 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
       >
         <div className="flex-shrink-0">
-          <div className="w-12 h-12 bg-theme-accent/10 rounded-lg flex items-center justify-center group-hover:bg-theme-accent/20 transition-colors">
+          <div className="w-12 h-12 bg-theme-accent/10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:bg-theme-accent/20">
             {icon}
           </div>
         </div>

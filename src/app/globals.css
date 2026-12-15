@@ -281,42 +281,63 @@
     animation-duration: 26s;
   }
 
-  /* Shimmer text */
+  /* Shimmer text — unified atmospheric light language with configurable phase */
   .shimmer-text {
     background-image: linear-gradient(
-      110deg,
+      var(--shimmer-angle, 112deg),
       var(--color-text-primary) 0%,
-      var(--color-text-primary) 34%,
-      var(--color-primary) 46%,
-      #d48ea4 50%,
-      var(--color-primary) 54%,
-      var(--color-text-primary) 66%,
+      var(--color-text-primary) 36%,
+      var(--color-primary) 47%,
+      #d89bb0 50%,
+      var(--color-primary) 53%,
+      var(--color-text-primary) 64%,
       var(--color-text-primary) 100%
     );
-    background-size: 250% 100%;
-    background-position: 100% 50%;
+    background-size: 260% 100%;
+    background-position: 108% 50%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: text-shimmer-glide 7s ease-in-out infinite;
+    animation: text-shimmer-glide var(--shimmer-duration, 10s)
+      cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--shimmer-delay, 0s) infinite;
   }
 
   .shimmer-text-accent {
     background-image: linear-gradient(
-      110deg,
+      var(--shimmer-angle, 104deg),
       var(--color-primary-dark) 0%,
-      var(--color-primary) 35%,
-      #df9fb3 49%,
-      #f0c6d3 52%,
+      var(--color-primary) 36%,
+      #d892a8 48%,
+      #ecc2d0 51%,
       var(--color-primary) 62%,
       var(--color-primary-dark) 100%
     );
-    background-size: 240% 100%;
-    background-position: 100% 50%;
+    background-size: 260% 100%;
+    background-position: 108% 50%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: text-shimmer-glide 6s ease-in-out infinite;
+    animation: text-shimmer-breathe var(--shimmer-duration, 12.5s) ease-in-out
+      var(--shimmer-delay, -3.7s) infinite;
+  }
+
+  /* Phase presets so no two nearby text shimmers march in lockstep */
+  .shimmer-phase-a {
+    --shimmer-duration: 10.5s;
+    --shimmer-delay: 0s;
+    --shimmer-angle: 112deg;
+  }
+
+  .shimmer-phase-b {
+    --shimmer-duration: 13.2s;
+    --shimmer-delay: -5.1s;
+    --shimmer-angle: 100deg;
+  }
+
+  .shimmer-phase-c {
+    --shimmer-duration: 15.4s;
+    --shimmer-delay: -8.9s;
+    --shimmer-angle: 120deg;
   }
 
   /* Organic shimmer surface — multi-layered breathing pearlescent caustics */
@@ -341,19 +362,21 @@
     background:
       radial-gradient(
         circle at 24% 30%,
-        rgba(180, 95, 120, 0.14) 0%,
-        rgba(180, 95, 120, 0.04) 34%,
+        rgba(180, 95, 120, 0.12) 0%,
+        rgba(180, 95, 120, 0.035) 34%,
         transparent 62%
       ),
       radial-gradient(
         circle at 76% 68%,
-        rgba(137, 114, 147, 0.14) 0%,
-        rgba(232, 189, 200, 0.07) 36%,
+        rgba(137, 114, 147, 0.12) 0%,
+        rgba(232, 189, 200, 0.06) 36%,
         transparent 65%
       );
-    filter: blur(22px);
-    opacity: 0.75;
-    animation: organic-shimmer-drift-a 15s ease-in-out infinite;
+    filter: blur(24px);
+    opacity: 0.7;
+    animation: organic-shimmer-drift-a var(--organic-duration-a, 18s)
+      ease-in-out var(--organic-delay-a, 0s) infinite
+      var(--organic-dir-a, normal);
   }
 
   .organic-shimmer::after {
@@ -361,18 +384,20 @@
     background:
       radial-gradient(
         ellipse 48% 36% at 62% 28%,
-        rgba(255, 250, 246, 0.65) 0%,
-        rgba(241, 205, 216, 0.16) 42%,
+        rgba(255, 250, 246, 0.6) 0%,
+        rgba(241, 205, 216, 0.14) 42%,
         transparent 70%
       ),
       radial-gradient(
         ellipse 42% 34% at 30% 76%,
-        rgba(159, 79, 103, 0.1) 0%,
+        rgba(159, 79, 103, 0.09) 0%,
         transparent 65%
       );
-    filter: blur(18px);
-    opacity: 0.65;
-    animation: organic-shimmer-drift-b 19s ease-in-out infinite;
+    filter: blur(20px);
+    opacity: 0.6;
+    animation: organic-shimmer-drift-b var(--organic-duration-b, 23s)
+      ease-in-out var(--organic-delay-b, -4.5s) infinite
+      var(--organic-dir-b, normal);
   }
 
   .organic-shimmer > * {
@@ -381,11 +406,39 @@
   }
 
   .organic-shimmer-subtle::before {
-    opacity: 0.45;
+    opacity: 0.42;
   }
 
   .organic-shimmer-subtle::after {
-    opacity: 0.4;
+    opacity: 0.36;
+  }
+
+  /* Organic phase variations — coprime tempos & opposing flows */
+  .organic-phase-1 {
+    --organic-duration-a: 17s;
+    --organic-duration-b: 23s;
+    --organic-delay-a: -1.5s;
+    --organic-delay-b: -6.2s;
+    --organic-dir-a: normal;
+    --organic-dir-b: normal;
+  }
+
+  .organic-phase-2 {
+    --organic-duration-a: 21s;
+    --organic-duration-b: 27s;
+    --organic-delay-a: -8.4s;
+    --organic-delay-b: -13.1s;
+    --organic-dir-a: reverse;
+    --organic-dir-b: normal;
+  }
+
+  .organic-phase-3 {
+    --organic-duration-a: 19s;
+    --organic-duration-b: 29s;
+    --organic-delay-a: -12.7s;
+    --organic-delay-b: -3.8s;
+    --organic-dir-a: normal;
+    --organic-dir-b: reverse;
   }
 
   .organic-shimmer-badge {
@@ -399,12 +452,50 @@
     inset: -50%;
     pointer-events: none;
     background: radial-gradient(
-      ellipse 45% 85% at 50% 50%,
-      rgba(255, 255, 255, 0.55) 0%,
-      rgba(229, 179, 195, 0.18) 45%,
+      ellipse 42% 85% at 50% 50%,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(229, 179, 195, 0.14) 45%,
       transparent 75%
     );
-    animation: organic-badge-wave 6.5s ease-in-out infinite;
+    animation: organic-badge-wave 8.5s ease-in-out infinite;
+  }
+
+  .organic-shimmer-badge:nth-of-type(2n)::after {
+    animation-duration: 10.5s;
+    animation-delay: -3.9s;
+    animation-direction: reverse;
+  }
+
+  .organic-shimmer-badge:nth-of-type(3n)::after {
+    animation-duration: 12s;
+    animation-delay: -6.8s;
+  }
+
+  /* Soft satin hover sheen for interactive primary buttons */
+  .btn-glide-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-glide-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.24) 48%,
+      rgba(247, 220, 229, 0.16) 54%,
+      transparent 78%
+    );
+    transform: translate3d(-115%, 0, 0);
+    transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-glide-sheen:hover::after,
+  .btn-glide-sheen:focus-visible::after {
+    transform: translate3d(115%, 0, 0);
   }
 
   /* Masked text reveal */
@@ -569,15 +660,30 @@
 
 @keyframes text-shimmer-glide {
   0% {
-    background-position: 110% 50%;
+    background-position: 112% 50%;
   }
 
-  45% {
-    background-position: -10% 50%;
+  38% {
+    background-position: -12% 50%;
   }
 
   100% {
-    background-position: -10% 50%;
+    background-position: -12% 50%;
+  }
+}
+
+@keyframes text-shimmer-breathe {
+  0%,
+  100% {
+    background-position: 105% 50%;
+  }
+
+  48% {
+    background-position: 0% 50%;
+  }
+
+  82% {
+    background-position: 88% 50%;
   }
 }
 

@@ -48,7 +48,7 @@ const Footer = ({ locale }: FooterProps) => {
 
             <div className="text-center md:text-right">
               <p className="text-sm text-theme-muted font-body">{copy.role}</p>
-              <p className="text-sm font-medium font-body mt-2 shimmer-text-accent inline-block">
+              <p className="text-sm font-medium font-body mt-2 shimmer-text-accent shimmer-phase-c inline-block">
                 {copy.builtBy}
               </p>
             </div>

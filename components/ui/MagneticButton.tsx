@@ -15,6 +15,7 @@ type MagneticButtonProps<T extends ElementType = "button"> = {
   className?: string;
   strength?: number;
   maxOffset?: number;
+  sheen?: boolean;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
 function MagneticButton<T extends ElementType = "button">({
@@ -23,12 +24,14 @@ function MagneticButton<T extends ElementType = "button">({
   className = "",
   strength = 0.28,
   maxOffset = 10,
+  sheen = false,
   onPointerMove,
   onPointerLeave,
   ...rest
 }: MagneticButtonProps<T>) {
   const Component = (as || "button") as ElementType;
   const [offset, setOffset] = useState({ x: 0, y: 0, active: false });
+  const [pressed, setPressed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -57,18 +60,23 @@ function MagneticButton<T extends ElementType = "button">({
   const handlePointerLeave = (e: PointerEvent<HTMLElement>) => {
     onPointerLeave?.(e as never);
     setOffset({ x: 0, y: 0, active: false });
+    setPressed(false);
   };
+
+  const scale = pressed ? 0.965 : 1;
 
   return (
     <Component
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={className}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      className={`${sheen ? "btn-glide-sheen" : ""} ${className}`.trim()}
       style={{
-        transform: `translate3d(${offset.x.toFixed(2)}px, ${offset.y.toFixed(2)}px, 0)`,
+        transform: `translate3d(${offset.x.toFixed(2)}px, ${offset.y.toFixed(2)}px, 0) scale(${scale})`,
         transition: offset.active
           ? "transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1)"
-          : "transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
+          : "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
         willChange: "transform",
       }}
       {...rest}
@@ -76,10 +84,10 @@ function MagneticButton<T extends ElementType = "button">({
       <span
         className="inline-flex items-center justify-center gap-2"
         style={{
-          transform: `translate3d(${(offset.x * 0.25).toFixed(2)}px, ${(offset.y * 0.25).toFixed(2)}px, 0)`,
+          transform: `translate3d(${(offset.x * 0.24).toFixed(2)}px, ${(offset.y * 0.24).toFixed(2)}px, 0)`,
           transition: offset.active
             ? "transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1)"
-            : "transform 460ms cubic-bezier(0.22, 1, 0.36, 1)",
+            : "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
         {children}

@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
+import SlidingTabs from "@/components/ui/SlidingTabs";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { LOCALE_COPY, LOCALE_OPTIONS, Locale } from "@/constants/locale";
 
@@ -26,9 +29,20 @@ const Navbar = ({
 }: NavbarProps) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [brandHeart, setBrandHeart] = useState(0);
+  const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
   const heartIdRef = useRef(0);
   const heartTimerRef = useRef<number | undefined>(undefined);
   const navContainerRef = useRef<HTMLElement>(null);
+  const navLinksContainerRef = useRef<HTMLDivElement>(null);
+  const navLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+
+  const [navPill, setNavPill] = useState({
+    left: 0,
+    width: 0,
+    height: 0,
+    top: 0,
+    ready: false,
+  });
 
   const navItems: NavItem[] = useMemo(
     () => [
@@ -43,6 +57,15 @@ const Navbar = ({
     [locale]
   );
 
+  const localeItems = useMemo(
+    () =>
+      LOCALE_OPTIONS.map(option => ({
+        id: option.value,
+        label: option.label,
+      })),
+    []
+  );
+
   const sectionIds = useMemo(() => navItems.map(i => i.id), [navItems]);
   const observedActive = useScrollSpy(sectionIds, SCROLL_OFFSET);
 
@@ -51,6 +74,29 @@ const Navbar = ({
       setActiveSection(observedActive);
     }
   }, [observedActive, activeSection, setActiveSection]);
+
+  const highlightedNavId = hoveredNavId || activeSection;
+
+  const measureNavPill = useCallback(() => {
+    const activeEl = navLinkRefs.current[highlightedNavId];
+    if (!activeEl) return;
+    setNavPill({
+      left: activeEl.offsetLeft,
+      top: activeEl.offsetTop,
+      width: activeEl.offsetWidth,
+      height: activeEl.offsetHeight,
+      ready: true,
+    });
+  }, [highlightedNavId]);
+
+  useEffect(() => {
+    measureNavPill();
+    const container = navLinksContainerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(measureNavPill);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [measureNavPill, locale]);
 
   useEffect(() => {
     return () => window.clearTimeout(heartTimerRef.current);
@@ -108,18 +154,18 @@ const Navbar = ({
     }, 900);
   };
 
-  const getNavItemClassName = (itemId: string) => {
+  const getMobileNavItemClassName = (itemId: string) => {
     const baseClasses =
       "inline-flex items-center min-h-11 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 font-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50";
     return activeSection === itemId
-      ? `${baseClasses} text-theme-accent bg-theme-accent/20`
+      ? `${baseClasses} text-theme-accent bg-theme-accent/15`
       : `${baseClasses} text-theme-secondary hover:text-theme-accent hover:bg-theme-accent/10`;
   };
 
   return (
     <nav
       ref={navContainerRef}
-      className="fixed top-0 left-0 right-0 z-50 bg-theme-background/90 backdrop-blur-sm border-b border-theme-border"
+      className="fixed top-0 left-0 right-0 z-50 bg-theme-background/90 backdrop-blur-md border-b border-theme-border"
       aria-label="Main navigation"
     >
       <div className="container-custom">
@@ -128,9 +174,9 @@ const Navbar = ({
             <MagneticButton
               type="button"
               onClick={handleLogoClick}
-              strength={0.32}
+              strength={0.34}
               maxOffset={8}
-              className="group relative inline-flex h-11 min-w-14 cursor-pointer items-center justify-center overflow-visible rounded-lg border border-theme-primary/25 bg-white/75 px-3 text-[0.8rem] font-bold tracking-[0.18em] text-theme-accent shadow-sm transition hover:border-theme-primary/40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 font-heading"
+              className="group relative inline-flex h-11 min-w-14 cursor-pointer items-center justify-center overflow-visible rounded-lg border border-theme-primary/25 bg-white/80 px-3 text-[0.8rem] font-bold tracking-[0.18em] text-theme-accent shadow-sm transition hover:border-theme-primary/45 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 font-heading"
               aria-label="Return to top of page and show BD easter egg"
               title="Return to top"
             >
@@ -146,42 +192,66 @@ const Navbar = ({
               )}
             </MagneticButton>
 
-            <div className="hidden md:flex space-x-4">
-              {navItems.map(item => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={e => {
-                    e.preventDefault();
-                    scrollToSection(item.id);
-                  }}
-                  className={getNavItemClassName(item.id)}
-                  aria-current={activeSection === item.id ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              ))}
+            {/* Desktop Nav Links with Gliding Pill Indicator */}
+            <div
+              ref={navLinksContainerRef}
+              onMouseLeave={() => setHoveredNavId(null)}
+              className="relative hidden md:flex items-center space-x-1"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 rounded-lg bg-theme-accent/14"
+                style={{
+                  width: `${navPill.width}px`,
+                  height: `${navPill.height}px`,
+                  transform: `translate3d(${navPill.left}px, ${navPill.top}px, 0)`,
+                  opacity: navPill.ready ? 1 : 0,
+                  transition: navPill.ready
+                    ? "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease"
+                    : "none",
+                  willChange: "transform, width",
+                }}
+              />
+              {navItems.map(item => {
+                const isHighlighted = highlightedNavId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    ref={node => {
+                      navLinkRefs.current[item.id] = node;
+                    }}
+                    href={`#${item.id}`}
+                    onMouseEnter={() => setHoveredNavId(item.id)}
+                    onClick={e => {
+                      e.preventDefault();
+                      scrollToSection(item.id);
+                    }}
+                    className={`relative z-10 inline-flex items-center min-h-10 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 font-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50 ${
+                      isHighlighted
+                        ? "text-theme-accent"
+                        : "text-theme-secondary hover:text-theme-accent"
+                    }`}
+                    aria-current={
+                      activeSection === item.id ? "page" : undefined
+                    }
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
           </div>
 
           <div className="hidden md:flex items-center gap-2">
-            <div className="inline-flex rounded-full border border-theme-border bg-white/70 shadow-sm p-0.5">
-              {LOCALE_OPTIONS.map(option => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => onLocaleChange(option.value)}
-                  className={`min-h-9 min-w-10 px-3 py-1 text-xs font-medium rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
-                    option.value === locale
-                      ? "bg-theme-primary text-white shadow-xs"
-                      : "text-theme-primary hover:bg-theme-accent/20"
-                  }`}
-                  aria-pressed={option.value === locale}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
+            <SlidingTabs
+              items={localeItems}
+              value={locale}
+              onChange={onLocaleChange}
+              ariaLabel="Language"
+              size="sm"
+              rounded="full"
+              className="p-0.5"
+            />
           </div>
 
           <div className="md:hidden">
@@ -214,26 +284,18 @@ const Navbar = ({
             <span className="text-xs uppercase tracking-wider text-theme-muted font-heading">
               Language
             </span>
-            <div className="inline-flex rounded-full border border-theme-border bg-white/70 shadow-sm p-0.5">
-              {LOCALE_OPTIONS.map(option => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => {
-                    onLocaleChange(option.value);
-                    setIsMobileOpen(false);
-                  }}
-                  className={`min-h-9 min-w-10 px-3 py-1 text-xs font-medium rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
-                    option.value === locale
-                      ? "bg-theme-primary text-white shadow-xs"
-                      : "text-theme-primary hover:bg-theme-accent/20"
-                  }`}
-                  aria-pressed={option.value === locale}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
+            <SlidingTabs
+              items={localeItems}
+              value={locale}
+              onChange={nextLocale => {
+                onLocaleChange(nextLocale);
+                setIsMobileOpen(false);
+              }}
+              ariaLabel="Language"
+              size="sm"
+              rounded="full"
+              className="p-0.5"
+            />
           </div>
           <div className="flex flex-col space-y-1">
             {navItems.map(item => (
@@ -244,7 +306,7 @@ const Navbar = ({
                   e.preventDefault();
                   scrollToSection(item.id);
                 }}
-                className={getNavItemClassName(item.id)}
+                className={getMobileNavItemClassName(item.id)}
                 aria-current={activeSection === item.id ? "page" : undefined}
               >
                 {item.label}

@@ -3,8 +3,10 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Columns3, Orbit, X } from "lucide-react";
 import DissolveInput from "@/components/ui/DissolveInput";
+import MagneticButton from "@/components/ui/MagneticButton";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionIntro from "@/components/ui/SectionIntro";
+import SlidingTabs from "@/components/ui/SlidingTabs";
 import { TextStateSwap } from "@/components/ui/TextStateSwap";
 import { LOCALE_COPY, Locale } from "@/constants/locale";
 import ImageAccordionGallery from "@/components/projects/ImageAccordionGallery";
@@ -20,12 +22,12 @@ interface AppsProps {
   locale: Locale;
 }
 
+type CategoryFilter = "all" | "work" | "client" | "education";
 type GalleryView = "orbit" | "accordion";
 
 const Apps = ({ id, locale }: AppsProps) => {
-  const [selectedCategory, setSelectedCategory] = useState<
-    "all" | "work" | "client" | "education"
-  >("all");
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategoryFilter>("all");
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<GalleryView>("orbit");
@@ -69,28 +71,71 @@ const Apps = ({ id, locale }: AppsProps) => {
     });
   }, [localizedApps, selectedCategory, selectedTech, searchQuery]);
 
-  const categories = [
-    {
-      id: "all" as const,
-      label: appCopy.categories.all,
-      count: categoryCounts.all,
-    },
-    {
-      id: "work" as const,
-      label: appCopy.categories.work,
-      count: categoryCounts.work,
-    },
-    {
-      id: "client" as const,
-      label: appCopy.categories.client,
-      count: categoryCounts.client,
-    },
-    {
-      id: "education" as const,
-      label: appCopy.categories.education,
-      count: categoryCounts.education,
-    },
-  ];
+  const categoryTabItems = useMemo(() => {
+    const defs: Array<{ id: CategoryFilter; label: string; count: number }> = [
+      { id: "all", label: appCopy.categories.all, count: categoryCounts.all },
+      {
+        id: "work",
+        label: appCopy.categories.work,
+        count: categoryCounts.work,
+      },
+      {
+        id: "client",
+        label: appCopy.categories.client,
+        count: categoryCounts.client,
+      },
+      {
+        id: "education",
+        label: appCopy.categories.education,
+        count: categoryCounts.education,
+      },
+    ];
+
+    return defs.map(cat => {
+      const isActive = selectedCategory === cat.id;
+      return {
+        id: cat.id,
+        label: (
+          <>
+            <span>{cat.label}</span>
+            <span
+              className={`text-[10px] px-1.5 py-0.2 rounded-full transition-colors duration-200 ${
+                isActive
+                  ? "bg-white/25 text-white"
+                  : "bg-theme-border/60 text-theme-muted"
+              }`}
+            >
+              {cat.count}
+            </span>
+          </>
+        ),
+      };
+    });
+  }, [appCopy.categories, categoryCounts, selectedCategory]);
+
+  const viewTabItems = useMemo(
+    () => [
+      {
+        id: "orbit" as GalleryView,
+        label: (
+          <>
+            <Orbit className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{appCopy.views.orbit}</span>
+          </>
+        ),
+      },
+      {
+        id: "accordion" as GalleryView,
+        label: (
+          <>
+            <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{appCopy.views.accordion}</span>
+          </>
+        ),
+      },
+    ],
+    [appCopy.views]
+  );
 
   const handleSelectTech = (tech: string) => {
     if (selectedTech?.toLowerCase() === tech.toLowerCase()) {
@@ -107,71 +152,25 @@ const Apps = ({ id, locale }: AppsProps) => {
           title={appCopy.section.title}
           subtitle={appCopy.section.subtitle}
           shimmerTitle
+          shimmerPhase="b"
         />
 
-        {/* Filter, Search (with Dissolve Clear) & Gallery Mode Switcher */}
+        {/* Filter, Search (with Dissolve Clear) & Gliding Gallery Mode Switcher */}
         <div className="mb-8 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Category Tabs */}
-            <div className="inline-flex flex-wrap rounded-xl border border-theme-border bg-white/70 p-1 shadow-xs">
-              {categories.map(cat => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary cursor-pointer font-heading ${
-                    selectedCategory === cat.id
-                      ? "bg-theme-primary text-white shadow-xs"
-                      : "text-theme-secondary hover:text-theme-primary hover:bg-theme-accent/10"
-                  }`}
-                >
-                  <span>{cat.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      selectedCategory === cat.id
-                        ? "bg-white/25 text-white"
-                        : "bg-theme-border/60 text-theme-muted"
-                    }`}
-                  >
-                    {cat.count}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <SlidingTabs<CategoryFilter>
+              items={categoryTabItems}
+              value={selectedCategory}
+              onChange={setSelectedCategory}
+              ariaLabel="Filter projects by category"
+            />
 
-            {/* Gallery View Mode Switcher: Orbit Spiral vs Image Accordion */}
-            <div
-              className="inline-flex rounded-xl border border-theme-border bg-white/75 p-1 shadow-xs"
-              role="group"
-              aria-label="Gallery layout"
-            >
-              <button
-                type="button"
-                onClick={() => setViewMode("orbit")}
-                aria-pressed={viewMode === "orbit"}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer font-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
-                  viewMode === "orbit"
-                    ? "bg-theme-primary text-white shadow-xs"
-                    : "text-theme-secondary hover:text-theme-primary hover:bg-theme-accent/10"
-                }`}
-              >
-                <Orbit className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{appCopy.views.orbit}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("accordion")}
-                aria-pressed={viewMode === "accordion"}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer font-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary ${
-                  viewMode === "accordion"
-                    ? "bg-theme-primary text-white shadow-xs"
-                    : "text-theme-secondary hover:text-theme-primary hover:bg-theme-accent/10"
-                }`}
-              >
-                <Columns3 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{appCopy.views.accordion}</span>
-              </button>
-            </div>
+            <SlidingTabs<GalleryView>
+              items={viewTabItems}
+              value={viewMode}
+              onChange={setViewMode}
+              ariaLabel="Gallery layout"
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -230,31 +229,38 @@ const Apps = ({ id, locale }: AppsProps) => {
               <p className="text-theme-secondary mb-4 font-body">
                 {appCopy.noResults}
               </p>
-              <button
+              <MagneticButton
                 type="button"
+                sheen
                 onClick={() => {
                   setSelectedCategory("all");
                   setSelectedTech(null);
                   setSearchQuery("");
                 }}
-                className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-theme-primary text-white text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-theme-primary text-white text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer"
               >
                 {appCopy.resetFilters}
-              </button>
+              </MagneticButton>
             </div>
           )}
         </ScrollReveal>
 
         {/* Quiet, optional project availability note */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-theme-border/70 bg-white/60 px-5 py-3.5 text-center text-sm text-theme-secondary backdrop-blur-xs">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 rounded-xl border border-theme-border/70 bg-white/65 px-5 py-3.5 text-center text-sm text-theme-secondary backdrop-blur-xs">
           <span className="font-body">{appCopy.projectInviteLead}</span>
-          <a
+          <MagneticButton
+            as="a"
             href="#contact"
-            className="inline-flex items-center gap-1 font-semibold text-theme-accent transition-colors hover:text-theme-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 rounded-xs font-heading"
+            strength={0.25}
+            maxOffset={6}
+            className="group inline-flex items-center gap-1.5 rounded-full border border-theme-primary/25 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-theme-accent shadow-2xs transition-colors hover:border-theme-primary/50 hover:text-theme-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 font-heading"
           >
             <span>{appCopy.projectInviteCta}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </MagneticButton>
         </div>
       </div>
     </section>

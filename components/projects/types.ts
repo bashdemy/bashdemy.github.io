@@ -434,7 +434,6 @@ export function isLogoImage(src?: string): boolean {
     src.includes("unsw") ||
     src.includes("workflow86") ||
     src.includes("yeshelp") ||
-    src.includes("euc") ||
     src.includes("elm-and-stone-logo")
   );
 }

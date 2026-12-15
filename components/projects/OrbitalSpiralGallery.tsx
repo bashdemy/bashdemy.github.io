@@ -17,6 +17,7 @@ import {
   Play,
 } from "lucide-react";
 import Card from "@/components/ui/Card";
+import MagneticButton from "@/components/ui/MagneticButton";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Tag from "@/components/ui/Tag";
 import { TextStateSwap } from "@/components/ui/TextStateSwap";
@@ -279,7 +280,7 @@ function OrbitalSpiralGallery({
         role="region"
         aria-roledescription="carousel"
         aria-label={appCopy.section.title}
-        className="organic-shimmer relative select-none overflow-hidden rounded-2xl border border-theme-border/80 bg-white/55 px-4 py-6 shadow-sm backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50 cursor-grab active:cursor-grabbing"
+        className="organic-shimmer organic-phase-1 relative select-none overflow-hidden rounded-2xl border border-theme-border/80 bg-white/55 px-4 py-6 shadow-sm backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50 cursor-grab active:cursor-grabbing"
       >
         {/* Decorative Spiral Orbit Path Trace */}
         <svg
@@ -381,22 +382,20 @@ function OrbitalSpiralGallery({
                 }}
               >
                 <div
-                  className={`relative flex-1 w-full overflow-hidden ${
-                    logo
-                      ? "bg-gradient-to-br from-[#fbf7f5] via-[#f7eef1] to-[#f1e4e9] p-4"
-                      : "bg-[#f6efec]"
+                  className={`relative min-h-0 flex-1 w-full overflow-hidden ${
+                    logo ? "bg-[#fffdfc]" : "bg-[#f6efec]"
                   }`}
                 >
                   <Image
                     src={src}
                     alt={app.imageAlt || `${shortTitle} preview`}
-                    width={420}
-                    height={300}
+                    fill
+                    sizes="260px"
                     draggable={false}
-                    className={`h-full w-full transition-transform duration-500 ${
+                    className={`transition-transform duration-500 ${
                       logo
-                        ? "object-contain"
-                        : "object-cover group-hover:scale-105"
+                        ? "object-contain p-5"
+                        : "object-cover object-center group-hover:scale-105"
                     }`}
                   />
                 </div>
@@ -423,36 +422,42 @@ function OrbitalSpiralGallery({
           <div className="flex items-center gap-2">
             {count > 1 && (
               <>
-                <button
+                <MagneticButton
                   type="button"
+                  strength={0.35}
+                  maxOffset={6}
                   onClick={() => handleStep(-1)}
                   aria-label={appCopy.prevProject}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-theme-border bg-white/90 text-theme-primary shadow-2xs transition hover:border-theme-primary hover:bg-theme-accent/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-theme-border bg-white/90 text-theme-primary shadow-2xs transition-colors hover:border-theme-primary hover:bg-theme-accent/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
+                </MagneticButton>
+                <MagneticButton
                   type="button"
+                  strength={0.35}
+                  maxOffset={6}
                   onClick={() => setIsPaused(p => !p)}
                   aria-label={
                     isPaused ? appCopy.resumeOrbit : appCopy.pauseOrbit
                   }
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-theme-border bg-white/90 text-theme-primary shadow-2xs transition hover:border-theme-primary hover:bg-theme-accent/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-theme-border bg-white/90 text-theme-primary shadow-2xs transition-colors hover:border-theme-primary hover:bg-theme-accent/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
                 >
                   {isPaused ? (
                     <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
                     <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                </button>
-                <button
+                </MagneticButton>
+                <MagneticButton
                   type="button"
+                  strength={0.35}
+                  maxOffset={6}
                   onClick={() => handleStep(1)}
                   aria-label={appCopy.nextProject}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-theme-border bg-white/90 text-theme-primary shadow-2xs transition hover:border-theme-primary hover:bg-theme-accent/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-theme-border bg-white/90 text-theme-primary shadow-2xs transition-colors hover:border-theme-primary hover:bg-theme-accent/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </MagneticButton>
               </>
             )}
 
@@ -468,23 +473,21 @@ function OrbitalSpiralGallery({
       </div>
 
       {/* Active Orbit Spotlight Detail Card */}
-      <Card className="organic-shimmer organic-shimmer-subtle border-theme-primary/25 shadow-md">
+      <Card className="organic-shimmer organic-shimmer-subtle organic-phase-2 border-theme-primary/25 shadow-md">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[17rem_1fr] lg:grid-cols-[20rem_1fr] items-center">
           {/* Spotlight Image / Multi-photo switcher */}
-          <div className="relative overflow-hidden rounded-xl border border-theme-border/80 bg-theme-background-alt/50">
-            <div
-              className={`relative aspect-[16/10] w-full flex items-center justify-center ${
-                spotlightIsLogo ? "p-6" : ""
-              }`}
-            >
+          <div className="relative overflow-hidden rounded-xl border border-theme-border/80 bg-[#fffdfc]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
               <Image
                 key={currentSpotlightSrc}
                 src={currentSpotlightSrc}
                 alt={activeApp.imageAlt || `${activeTitle} preview`}
-                width={640}
-                height={400}
-                className={`h-full w-full transition-opacity duration-300 ${
-                  spotlightIsLogo ? "object-contain" : "object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 340px"
+                className={`transition-opacity duration-300 ${
+                  spotlightIsLogo
+                    ? "object-contain p-6"
+                    : "object-cover object-center"
                 }`}
               />
             </div>
@@ -551,23 +554,27 @@ function OrbitalSpiralGallery({
               {activeApp.extraLinks && activeApp.extraLinks.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
                   {activeApp.extraLinks.map((link, idx) => (
-                    <a
+                    <MagneticButton
                       key={link.href}
+                      as="a"
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 ${
+                      strength={0.26}
+                      maxOffset={6}
+                      sheen={idx === 0}
+                      className={`group inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 ${
                         idx === 0
-                          ? "bg-theme-primary text-white hover:opacity-90 shadow-2xs"
-                          : "border border-theme-border bg-white text-theme-primary hover:bg-theme-accent/15"
+                          ? "bg-theme-primary text-white hover:opacity-95 shadow-2xs"
+                          : "border border-theme-border bg-white text-theme-primary hover:bg-theme-accent/12"
                       }`}
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5"
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
-                    </a>
+                    </MagneticButton>
                   ))}
                 </div>
               )}

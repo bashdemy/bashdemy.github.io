@@ -90,7 +90,7 @@ function TextReveal({
       {revealSettled && shimmer !== "none" ? (
         <span
           aria-hidden="true"
-          className={`inline-block ${shimmerBase} ${phaseClass} ${wordClassName}`}
+          className={`inline-block leading-[1.2] ${shimmerBase} ${phaseClass} ${wordClassName}`}
         >
           {lines.map((line, lineIndex) => (
             <span key={`${lineIndex}-${line}`}>

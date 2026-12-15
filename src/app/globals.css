@@ -298,6 +298,8 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
     animation: text-shimmer-glide var(--shimmer-duration, 10s)
       cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--shimmer-delay, 0s) infinite;
   }
@@ -317,6 +319,8 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
     animation: text-shimmer-breathe var(--shimmer-duration, 12.5s) ease-in-out
       var(--shimmer-delay, -3.7s) infinite;
   }
@@ -503,8 +507,8 @@
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
   }
 
   .text-reveal-word {

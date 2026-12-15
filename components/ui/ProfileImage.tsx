@@ -1,9 +1,10 @@
 "use client";
 
-import { PointerEvent, useEffect, useRef, useState } from "react";
+import { memo, PointerEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-const MAX_TILT_DEG = 11;
+const MAX_TILT_DEG = 10;
+const REST_SHADOW = "0 16px 32px -14px rgba(79, 57, 77, 0.2)";
 
 function ProfileImage() {
   const [hasError, setHasError] = useState(false);
@@ -21,6 +22,7 @@ function ProfileImage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
+    applyFrame();
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotionRef.current = media.matches;
     const onChange = (e: MediaQueryListEvent) => {
@@ -43,25 +45,25 @@ function ProfileImage() {
     const halo = haloRef.current;
 
     if (card) {
-      const scale = 1 + c.active * 0.022;
-      const shadowX = -c.ry * 1.25;
-      const shadowY = 16 + c.rx * 1.05;
-      card.style.transform = `rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+      const scale = 1 + c.active * 0.02;
+      const shadowX = -c.ry * 1.2;
+      const shadowY = 16 + c.rx * 1.0;
+      card.style.transform = `perspective(1100px) rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
       card.style.boxShadow =
         c.active > 0.01
-          ? `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 38px -12px rgba(79, 57, 77, ${(0.2 + c.active * 0.12).toFixed(3)}), 0 8px 20px -8px rgba(159, 79, 103, ${(c.active * 0.16).toFixed(3)})`
-          : "0 16px 32px -14px rgba(79, 57, 77, 0.2)";
+          ? `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 36px -12px rgba(79, 57, 77, ${(0.2 + c.active * 0.11).toFixed(3)}), 0 8px 20px -8px rgba(159, 79, 103, ${(c.active * 0.15).toFixed(3)})`
+          : REST_SHADOW;
     }
 
     if (glare) {
-      glare.style.opacity = (c.active * 0.75).toFixed(3);
-      glare.style.background = `radial-gradient(circle 250px at ${c.gx.toFixed(1)}% ${c.gy.toFixed(1)}%, rgba(255, 252, 249, 0.34) 0%, rgba(229, 179, 195, 0.12) 40%, transparent 72%)`;
+      glare.style.opacity = (c.active * 0.7).toFixed(3);
+      glare.style.background = `radial-gradient(circle 250px at ${c.gx.toFixed(1)}% ${c.gy.toFixed(1)}%, rgba(255, 252, 249, 0.32) 0%, rgba(229, 179, 195, 0.11) 40%, transparent 72%)`;
     }
 
     if (halo) {
-      const hx = -c.ry * 0.85;
-      const hy = c.rx * 0.85;
-      const hScale = 1 + c.active * 0.04;
+      const hx = -c.ry * 0.8;
+      const hy = c.rx * 0.8;
+      const hScale = 1 + c.active * 0.035;
       halo.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0) scale(${hScale.toFixed(3)})`;
     }
   };
@@ -110,8 +112,6 @@ function ProfileImage() {
     rafRef.current = requestAnimationFrame(tick);
   };
 
-  // Pointer listeners sit on the STATIONARY outer container so 3D rotation
-  // never moves the hit target out from under the cursor.
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reducedMotionRef.current || e.pointerType === "touch") return;
     const stage = stageRef.current;
@@ -147,55 +147,51 @@ function ProfileImage() {
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="tilt-perspective relative mx-auto w-full max-w-[20rem] sm:max-w-[28rem] py-1"
+      className="relative isolate mx-auto w-full max-w-[20rem] sm:max-w-[28rem] py-1"
     >
-      {/* Organic ambient pearlescent halo behind the 3D portrait */}
+      {/* Organic ambient pearlescent halo isolated cleanly behind the portrait */}
       <div
         ref={haloRef}
         aria-hidden="true"
-        className="organic-shimmer organic-phase-2 pointer-events-none absolute -inset-4 rounded-2xl opacity-70 blur-xl"
+        className="organic-shimmer organic-phase-2 pointer-events-none absolute -inset-4 z-0 rounded-2xl opacity-70 blur-xl"
       />
 
+      {/* Single flat permanently-promoted 3D tilt layer — zero z-plane intersection */}
       <div
         ref={cardRef}
-        className="tilt-card-3d relative rounded-xl"
-        style={{
-          boxShadow: "0 16px 32px -14px rgba(79, 57, 77, 0.2)",
-        }}
+        className="tilt-card-3d relative z-10 overflow-hidden rounded-xl border border-white/90 bg-theme-background-alt"
       >
-        <div className="relative overflow-hidden rounded-xl border border-white/90 bg-theme-background-alt">
-          {!hasError ? (
-            <Image
-              src="/profile-picture.JPG"
-              alt="Maria (Bazhena) Dementyeva"
-              width={448}
-              height={448}
-              className="profile-picture !border-0 !shadow-none !rounded-none !transform-none"
-              priority
-              onError={() => setHasError(true)}
-            />
-          ) : (
-            <div className="profile-picture !border-0 !shadow-none !rounded-none !transform-none bg-gradient-to-br from-theme-accent to-theme-primary flex items-center justify-center text-white text-4xl font-bold font-heading">
-              MD
-            </div>
-          )}
-
-          {/* Smooth specular glare without compositor-flickering blend modes */}
-          <div
-            ref={glareRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0"
+        {!hasError ? (
+          <Image
+            src="/profile-picture.JPG"
+            alt="Maria (Bazhena) Dementyeva"
+            width={448}
+            height={448}
+            className="profile-picture block !border-0 !shadow-none !rounded-none"
+            priority
+            onError={() => setHasError(true)}
           />
+        ) : (
+          <div className="profile-picture !border-0 !shadow-none !rounded-none bg-gradient-to-br from-theme-accent to-theme-primary flex items-center justify-center text-white text-4xl font-bold font-heading">
+            MD
+          </div>
+        )}
 
-          {/* Subtle pearlescent rim sheen */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/50"
-          />
-        </div>
+        {/* Smooth specular glare */}
+        <div
+          ref={glareRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0"
+        />
+
+        {/* Subtle pearlescent rim sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/50"
+        />
       </div>
     </div>
   );
 }
 
-export default ProfileImage;
+export default memo(ProfileImage);

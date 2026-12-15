@@ -109,19 +109,30 @@ const AboutContent = ({ locale }: { locale: Locale }) => {
   );
 };
 
-const About = ({ id, locale }: AboutProps) => {
-  const copy = LOCALE_COPY[locale];
-  const roleSwaps = copy.about.roleSwaps;
+const RoleTicker = ({ roles }: { roles: string[] }) => {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setRoleIndex(prev => (prev + 1) % roleSwaps.length);
+      setRoleIndex(prev => (prev + 1) % roles.length);
     }, 4200);
     return () => window.clearInterval(interval);
-  }, [roleSwaps.length]);
+  }, [roles.length]);
 
-  const activeRole = roleSwaps[roleIndex % roleSwaps.length];
+  const activeRole = roles[roleIndex % roles.length];
+
+  return (
+    <p className="text-xl font-semibold font-heading min-h-[1.75rem]">
+      <TextStateSwap
+        text={activeRole}
+        textClassName="shimmer-text-accent shimmer-phase-b"
+      />
+    </p>
+  );
+};
+
+const About = ({ id, locale }: AboutProps) => {
+  const copy = LOCALE_COPY[locale];
 
   return (
     <section id={id} className="section-padding">
@@ -141,12 +152,7 @@ const About = ({ id, locale }: AboutProps) => {
                   immediate
                 />
                 <div className="space-y-2">
-                  <p className="text-xl font-semibold font-heading min-h-[1.75rem]">
-                    <TextStateSwap
-                      text={activeRole}
-                      textClassName="shimmer-text-accent shimmer-phase-b"
-                    />
-                  </p>
+                  <RoleTicker roles={copy.about.roleSwaps} />
                   <p className="text-sm text-theme-secondary font-body opacity-80">
                     {copy.about.location}
                   </p>

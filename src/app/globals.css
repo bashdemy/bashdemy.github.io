@@ -123,13 +123,6 @@
   .profile-picture {
     @apply w-full max-w-[20rem] sm:max-w-[28rem] aspect-square h-auto rounded-lg object-cover border border-white shadow-lg;
     object-position: 70% 50%;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-    image-rendering: high-quality;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
   }
 
   .text-theme-primary {
@@ -558,13 +551,10 @@
     will-change: transform, opacity;
   }
 
-  /* 3D tilt wrapper */
-  .tilt-perspective {
-    perspective: 1100px;
-  }
-
+  /* 3D tilt card — flat composited layer to prevent Z-fighting & flicker */
   .tilt-card-3d {
-    transform-style: preserve-3d;
+    transform-style: flat;
+    isolation: isolate;
     will-change: transform;
   }
 

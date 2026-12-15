@@ -362,10 +362,10 @@ function OrbitalSpiralGallery({
                 }}
                 aria-label={shortTitle}
                 aria-current={isFront ? "true" : undefined}
-                className={`orbit-card group absolute left-1/2 top-1/2 overflow-hidden rounded-xl border text-left transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary cursor-pointer ${
+                className={`orbit-card group absolute left-1/2 top-1/2 flex flex-col overflow-hidden rounded-xl border text-left transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary cursor-pointer bg-[#fffdfc] ${
                   isFront
-                    ? "border-theme-primary/70 bg-white shadow-xl shadow-theme-primary/15 ring-1 ring-theme-primary/20"
-                    : "border-theme-border/80 bg-white/90 shadow-md"
+                    ? "border-theme-primary/55 shadow-[0_18px_36px_-14px_rgba(159,79,103,0.28)] ring-1 ring-theme-primary/15"
+                    : "border-theme-border/90 shadow-[0_10px_24px_-12px_rgba(83,68,92,0.18)]"
                 }`}
                 style={{
                   width: `${cardWidth}px`,
@@ -381,10 +381,10 @@ function OrbitalSpiralGallery({
                 }}
               >
                 <div
-                  className={`relative h-full w-full ${
+                  className={`relative flex-1 w-full overflow-hidden ${
                     logo
-                      ? "bg-gradient-to-br from-[#fbf7f5] via-[#f6ecef] to-[#eee3e8] p-6"
-                      : "bg-theme-background-alt"
+                      ? "bg-gradient-to-br from-[#fbf7f5] via-[#f7eef1] to-[#f1e4e9] p-4"
+                      : "bg-[#f6efec]"
                   }`}
                 >
                   <Image
@@ -395,21 +395,19 @@ function OrbitalSpiralGallery({
                     draggable={false}
                     className={`h-full w-full transition-transform duration-500 ${
                       logo
-                        ? "object-contain pb-6"
+                        ? "object-contain"
                         : "object-cover group-hover:scale-105"
                     }`}
                   />
-                  {/* Soft bottom gradient + title strip */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#241b20]/88 via-[#241b20]/45 to-transparent px-3 pb-2.5 pt-8">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-semibold text-white font-heading">
-                        {shortTitle}
-                      </span>
-                      <span className="shrink-0 rounded-full bg-white/20 px-1.5 py-0.5 text-[10px] font-medium text-white/95 backdrop-blur-xs font-heading">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                  </div>
+                </div>
+                {/* Warm frosted cream-rose footer strip matching site theme */}
+                <div className="flex shrink-0 items-center justify-between gap-2 border-t border-theme-border/65 bg-[#fffdfc]/95 px-3 py-2">
+                  <span className="truncate text-xs font-semibold text-theme-primary font-heading">
+                    {shortTitle}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-theme-primary/12 px-1.5 py-0.5 text-[10px] font-semibold text-theme-accent font-heading">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
               </button>
             );

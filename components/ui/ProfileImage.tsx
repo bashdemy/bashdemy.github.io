@@ -131,16 +131,6 @@ function ProfileImage() {
             className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/50"
           />
         </div>
-
-        {/* Floating subtle 3D depth accent frame */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-1.5 rounded-2xl border border-theme-primary/20 transition-opacity duration-300"
-          style={{
-            transform: "translateZ(20px)",
-            opacity: tilt.isHovered ? 0.85 : 0,
-          }}
-        />
       </div>
     </div>
   );

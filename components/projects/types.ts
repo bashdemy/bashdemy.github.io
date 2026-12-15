@@ -172,7 +172,7 @@ export const APPS_DATA: AppData[] = [
     statuses: ["Completed", "Production"],
     categories: ["client", "work"],
     href: "https://soniakania.com",
-    imageSrc: "/sonia-kania/branding.jpg",
+    imageSrc: "/sonia-kania-preview.jpg",
     imageAlt: "Sonia Kania photography portfolio website",
     extraLinks: [{ label: "View site", href: "https://soniakania.com" }],
     translations: {
@@ -210,8 +210,8 @@ export const APPS_DATA: AppData[] = [
     statuses: ["In Development"],
     categories: ["client", "work"],
     href: "https://elmandstone.com.au/",
-    imageSrc: "/elm-and-stone-og-image.png",
-    imageAlt: "Elm & Stone Consulting website preview",
+    imageSrc: "/elm-and-stone-logo.png",
+    imageAlt: "Elm & Stone Consulting logo",
     extraLinks: [{ label: "View site", href: "https://elmandstone.com.au/" }],
     translations: {
       ru: {
@@ -434,7 +434,8 @@ export function isLogoImage(src?: string): boolean {
     src.includes("unsw") ||
     src.includes("workflow86") ||
     src.includes("yeshelp") ||
-    src.includes("euc")
+    src.includes("euc") ||
+    src.includes("elm-and-stone-logo")
   );
 }
 

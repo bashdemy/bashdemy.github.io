@@ -140,26 +140,13 @@ const About = ({ id, locale }: AboutProps) => {
                   shimmerTitle
                   immediate
                 />
-                <div className="space-y-2.5">
-                  <div className="flex justify-center">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setRoleIndex(prev => (prev + 1) % roleSwaps.length)
-                      }
-                      className="inline-flex items-center gap-2 rounded-full border border-theme-primary/20 bg-white/65 px-4 py-1.5 shadow-2xs backdrop-blur-xs transition hover:border-theme-primary/40 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 cursor-pointer"
-                      aria-label={activeRole}
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-theme-primary/80 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <TextStateSwap
-                        text={activeRole}
-                        textClassName="shimmer-text-accent font-semibold text-base sm:text-lg font-heading"
-                      />
-                    </button>
-                  </div>
+                <div className="space-y-2">
+                  <p className="text-xl font-semibold font-heading min-h-[1.75rem]">
+                    <TextStateSwap
+                      text={activeRole}
+                      textClassName="shimmer-text-accent"
+                    />
+                  </p>
                   <p className="text-sm text-theme-secondary font-body opacity-80">
                     {copy.about.location}
                   </p>

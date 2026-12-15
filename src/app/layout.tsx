@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import { PortfolioEasterEggs } from "@/components/PortfolioEasterEggs";
+import { SiteLoader } from "@/components/SiteLoader";
 import "./globals.css";
 
 const siteUrl = "https://bashdemy.com";
@@ -325,6 +326,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${plusJakartaSans.variable} bg-theme-background`}>
+        <SiteLoader />
         {children}
         <AnalyticsConsent
           cloudflareWebAnalyticsToken={cloudflareWebAnalyticsToken}

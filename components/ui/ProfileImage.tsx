@@ -3,98 +3,164 @@
 import { PointerEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-interface TiltState {
-  rotateX: number;
-  rotateY: number;
-  glareX: number;
-  glareY: number;
-  isHovered: boolean;
-}
-
-const INITIAL_TILT: TiltState = {
-  rotateX: 0,
-  rotateY: 0,
-  glareX: 50,
-  glareY: 50,
-  isHovered: false,
-};
-
-const MAX_TILT_DEG = 13;
+const MAX_TILT_DEG = 11;
 
 function ProfileImage() {
   const [hasError, setHasError] = useState(false);
-  const [tilt, setTilt] = useState<TiltState>(INITIAL_TILT);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
+
+  const targetRef = useRef({ rx: 0, ry: 0, gx: 50, gy: 50, active: 0 });
+  const currentRef = useRef({ rx: 0, ry: 0, gx: 50, gy: 50, active: 0 });
+  const rafRef = useRef<number | null>(null);
+  const lastTimeRef = useRef(0);
+  const reducedMotionRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(media.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    reducedMotionRef.current = media.matches;
+    const onChange = (e: MediaQueryListEvent) => {
+      reducedMotionRef.current = e.matches;
+    };
     media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
+
+    return () => {
+      media.removeEventListener("change", onChange);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
   }, []);
 
+  const applyFrame = () => {
+    const c = currentRef.current;
+    const card = cardRef.current;
+    const glare = glareRef.current;
+    const halo = haloRef.current;
+
+    if (card) {
+      const scale = 1 + c.active * 0.022;
+      const shadowX = -c.ry * 1.25;
+      const shadowY = 16 + c.rx * 1.05;
+      card.style.transform = `rotateX(${c.rx.toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+      card.style.boxShadow =
+        c.active > 0.01
+          ? `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 38px -12px rgba(79, 57, 77, ${(0.2 + c.active * 0.12).toFixed(3)}), 0 8px 20px -8px rgba(159, 79, 103, ${(c.active * 0.16).toFixed(3)})`
+          : "0 16px 32px -14px rgba(79, 57, 77, 0.2)";
+    }
+
+    if (glare) {
+      glare.style.opacity = (c.active * 0.75).toFixed(3);
+      glare.style.background = `radial-gradient(circle 250px at ${c.gx.toFixed(1)}% ${c.gy.toFixed(1)}%, rgba(255, 252, 249, 0.34) 0%, rgba(229, 179, 195, 0.12) 40%, transparent 72%)`;
+    }
+
+    if (halo) {
+      const hx = -c.ry * 0.85;
+      const hy = c.rx * 0.85;
+      const hScale = 1 + c.active * 0.04;
+      halo.style.transform = `translate3d(${hx.toFixed(1)}px, ${hy.toFixed(1)}px, 0) scale(${hScale.toFixed(3)})`;
+    }
+  };
+
+  const startLoop = () => {
+    if (rafRef.current !== null) return;
+    lastTimeRef.current = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTimeRef.current) / 1000, 0.05);
+      lastTimeRef.current = now;
+
+      const t = targetRef.current;
+      const c = currentRef.current;
+      const ease = 1 - Math.exp(-11 * dt);
+
+      c.rx += (t.rx - c.rx) * ease;
+      c.ry += (t.ry - c.ry) * ease;
+      c.gx += (t.gx - c.gx) * ease;
+      c.gy += (t.gy - c.gy) * ease;
+      c.active += (t.active - c.active) * ease;
+
+      applyFrame();
+
+      const settled =
+        Math.abs(t.rx - c.rx) < 0.02 &&
+        Math.abs(t.ry - c.ry) < 0.02 &&
+        Math.abs(t.active - c.active) < 0.005 &&
+        Math.abs(t.gx - c.gx) < 0.1 &&
+        Math.abs(t.gy - c.gy) < 0.1;
+
+      if (settled) {
+        c.rx = t.rx;
+        c.ry = t.ry;
+        c.gx = t.gx;
+        c.gy = t.gy;
+        c.active = t.active;
+        applyFrame();
+        rafRef.current = null;
+        return;
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+  };
+
+  // Pointer listeners sit on the STATIONARY outer container so 3D rotation
+  // never moves the hit target out from under the cursor.
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || e.pointerType === "touch") return;
-    const el = containerRef.current;
-    if (!el) return;
+    if (reducedMotionRef.current || e.pointerType === "touch") return;
+    const stage = stageRef.current;
+    if (!stage) return;
 
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
+    const rect = stage.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
 
-    const clampedX = Math.max(0, Math.min(1, px));
-    const clampedY = Math.max(0, Math.min(1, py));
-
-    const rotateY = (clampedX - 0.5) * 2 * MAX_TILT_DEG;
-    const rotateX = (0.5 - clampedY) * 2 * MAX_TILT_DEG;
-
-    setTilt({
-      rotateX,
-      rotateY,
-      glareX: clampedX * 100,
-      glareY: clampedY * 100,
-      isHovered: true,
-    });
+    targetRef.current = {
+      rx: (0.5 - py) * 2 * MAX_TILT_DEG,
+      ry: (px - 0.5) * 2 * MAX_TILT_DEG,
+      gx: px * 100,
+      gy: py * 100,
+      active: 1,
+    };
+    startLoop();
   };
 
   const handlePointerLeave = () => {
-    setTilt(INITIAL_TILT);
+    targetRef.current = {
+      rx: 0,
+      ry: 0,
+      gx: 50,
+      gy: 50,
+      active: 0,
+    };
+    startLoop();
   };
 
-  const shadowX = -tilt.rotateY * 1.4;
-  const shadowY = 18 + tilt.rotateX * 1.1;
-
   return (
-    <div className="tilt-perspective relative mx-auto w-full max-w-[20rem] sm:max-w-[28rem]">
+    <div
+      ref={stageRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="tilt-perspective relative mx-auto w-full max-w-[20rem] sm:max-w-[28rem] py-1"
+    >
       {/* Organic ambient pearlescent halo behind the 3D portrait */}
       <div
+        ref={haloRef}
         aria-hidden="true"
-        className="organic-shimmer pointer-events-none absolute -inset-4 rounded-2xl opacity-75 blur-xl transition-transform duration-300 ease-out"
-        style={{
-          transform: tilt.isHovered
-            ? `translate3d(${-tilt.rotateY * 0.9}px, ${tilt.rotateX * 0.9}px, 0) scale(1.04)`
-            : "translate3d(0, 0, 0) scale(1)",
-        }}
+        className="organic-shimmer organic-phase-2 pointer-events-none absolute -inset-4 rounded-2xl opacity-70 blur-xl"
       />
 
       <div
-        ref={containerRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        ref={cardRef}
         className="tilt-card-3d relative rounded-xl"
         style={{
-          transform: tilt.isHovered
-            ? `rotateX(${tilt.rotateX.toFixed(2)}deg) rotateY(${tilt.rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`
-            : "rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
-          transition: tilt.isHovered
-            ? "transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms ease-out"
-            : "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 520ms ease-out",
-          boxShadow: tilt.isHovered
-            ? `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 40px -12px rgba(79, 57, 77, 0.32), 0 8px 20px -8px rgba(159, 79, 103, 0.18)`
-            : "0 16px 32px -14px rgba(79, 57, 77, 0.2)",
+          boxShadow: "0 16px 32px -14px rgba(79, 57, 77, 0.2)",
         }}
       >
         <div className="relative overflow-hidden rounded-xl border border-white/90 bg-theme-background-alt">
@@ -104,25 +170,21 @@ function ProfileImage() {
               alt="Maria (Bazhena) Dementyeva"
               width={448}
               height={448}
-              className="profile-picture !border-0 !shadow-none !rounded-none"
+              className="profile-picture !border-0 !shadow-none !rounded-none !transform-none"
               priority
               onError={() => setHasError(true)}
             />
           ) : (
-            <div className="profile-picture !border-0 !shadow-none !rounded-none bg-gradient-to-br from-theme-accent to-theme-primary flex items-center justify-center text-white text-4xl font-bold font-heading">
+            <div className="profile-picture !border-0 !shadow-none !rounded-none !transform-none bg-gradient-to-br from-theme-accent to-theme-primary flex items-center justify-center text-white text-4xl font-bold font-heading">
               MD
             </div>
           )}
 
-          {/* Dynamic specular glare that follows pointer tilt */}
+          {/* Smooth specular glare without compositor-flickering blend modes */}
           <div
+            ref={glareRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-            style={{
-              opacity: tilt.isHovered ? 1 : 0,
-              background: `radial-gradient(circle 240px at ${tilt.glareX}% ${tilt.glareY}%, rgba(255, 252, 249, 0.38) 0%, rgba(229, 179, 195, 0.14) 38%, transparent 72%)`,
-              mixBlendMode: "soft-light",
-            }}
+            className="pointer-events-none absolute inset-0 opacity-0"
           />
 
           {/* Subtle pearlescent rim sheen */}

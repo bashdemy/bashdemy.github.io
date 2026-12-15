@@ -307,8 +307,9 @@ export default function RootLayout({
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
-          content="upgrade-insecure-requests"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://plausible.io https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
         />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <script type="application/ld+json" suppressHydrationWarning={true}>
           {JSON.stringify(structuredData)}
         </script>

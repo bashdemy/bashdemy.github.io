@@ -53,9 +53,16 @@ function StatusBadge({ status, label }: StatusBadgeProps) {
   };
   const Icon = badge.icon;
 
+  const hasOrganicShimmer =
+    status === "Production" ||
+    status === "Current Role" ||
+    status === "Currently in Progress";
+
   return (
     <span
-      className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium font-heading ${badge.className}`}
+      className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium font-heading ${badge.className} ${
+        hasOrganicShimmer ? "organic-shimmer-badge" : ""
+      }`}
     >
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       {label || status}

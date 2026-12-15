@@ -15,6 +15,7 @@ Bazhena Dementyeva (also known as Maria Dementyeva, Maria Demy and bashdemy) is 
 ## Selected Experience
 
 - Eucalyptus: engineering on digital healthcare products across web, backend and mobile systems, supporting patient and clinician experiences. Listed technologies include TypeScript, Node.js, GraphQL, React Native, PostgreSQL, Go, microservices and GCP.
+- COSHA:ENERGY: designed and built an editorial website for a bespoke massage and bodywork studio with React, TypeScript, Vite, Tailwind CSS, and Framer Motion (https://coshaenergy.com/).
 - Workflow86: workflow automation platform for business operations.
 - Sonia Kania Photography: designed and built a photography portfolio and booking website with Next.js and TypeScript.
 - UNSW: Master of Information Technology specialising in Artificial Intelligence, listed as in progress; do not describe this degree as completed.

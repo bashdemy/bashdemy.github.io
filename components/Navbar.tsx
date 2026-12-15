@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import MagneticButton from "@/components/ui/MagneticButton";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { LOCALE_COPY, LOCALE_OPTIONS, Locale } from "@/constants/locale";
 
@@ -124,9 +125,11 @@ const Navbar = ({
       <div className="container-custom">
         <div className="flex items-center justify-between h-16 px-1 sm:px-0">
           <div className="flex items-center space-x-8">
-            <button
+            <MagneticButton
               type="button"
               onClick={handleLogoClick}
+              strength={0.32}
+              maxOffset={8}
               className="group relative inline-flex h-11 min-w-14 cursor-pointer items-center justify-center overflow-visible rounded-lg border border-theme-primary/25 bg-white/75 px-3 text-[0.8rem] font-bold tracking-[0.18em] text-theme-accent shadow-sm transition hover:border-theme-primary/40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 font-heading"
               aria-label="Return to top of page and show BD easter egg"
               title="Return to top"
@@ -141,7 +144,7 @@ const Navbar = ({
                   ♥
                 </span>
               )}
-            </button>
+            </MagneticButton>
 
             <div className="hidden md:flex space-x-4">
               {navItems.map(item => (

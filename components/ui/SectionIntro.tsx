@@ -1,3 +1,5 @@
+import TextReveal from "@/components/ui/TextReveal";
+
 interface SectionIntroProps {
   title: string;
   subtitle?: string;
@@ -5,6 +7,8 @@ interface SectionIntroProps {
   headingLevel?: 1 | 2;
   className?: string;
   subtitleClassName?: string;
+  shimmerTitle?: boolean;
+  immediate?: boolean;
 }
 
 function SectionIntro({
@@ -14,6 +18,8 @@ function SectionIntro({
   headingLevel = 2,
   className = "",
   subtitleClassName = "",
+  shimmerTitle = false,
+  immediate = false,
 }: SectionIntroProps) {
   const Heading = headingLevel === 1 ? "h1" : "h2";
   const alignment =
@@ -36,9 +42,23 @@ function SectionIntro({
   return (
     <div className={`${alignment} mb-12 ${className}`}>
       <Heading className="text-4xl font-bold text-theme-primary mb-4 font-heading">
-        {title}
+        <TextReveal
+          text={title}
+          shimmer={shimmerTitle ? "primary" : "none"}
+          immediate={immediate}
+          staggerMs={55}
+        />
       </Heading>
-      {subtitle ? <p className={subtitleClasses}>{subtitle}</p> : null}
+      {subtitle ? (
+        <p className={subtitleClasses}>
+          <TextReveal
+            text={subtitle}
+            delayMs={120}
+            staggerMs={22}
+            immediate={immediate}
+          />
+        </p>
+      ) : null}
     </div>
   );
 }

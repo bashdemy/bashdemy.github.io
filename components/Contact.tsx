@@ -1,5 +1,6 @@
 import { Code, Instagram, Linkedin, Newspaper, Star } from "lucide-react";
 import ContactCard from "@/components/ui/ContactCard";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { LOCALE_COPY, Locale } from "@/constants/locale";
 
@@ -22,44 +23,52 @@ const Contact = ({ id, locale }: ContactProps) => {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <ContactCard
-              icon={<Linkedin className="w-6 h-6 text-theme-accent" />}
-              title={cards.linkedin.title}
-              subtitle={cards.linkedin.subtitle}
-              href="https://linkedin.com/in/bazhena-dementyeva-0b7b17159"
-              label="linkedin.com/in/bazhena-dementyeva-0b7b17159"
-              ariaLabel="Visit LinkedIn profile (opens in new tab)"
-            />
+            <ScrollReveal delayMs={0} className="h-full">
+              <ContactCard
+                icon={<Linkedin className="w-6 h-6 text-theme-accent" />}
+                title={cards.linkedin.title}
+                subtitle={cards.linkedin.subtitle}
+                href="https://linkedin.com/in/bazhena-dementyeva-0b7b17159"
+                label="linkedin.com/in/bazhena-dementyeva-0b7b17159"
+                ariaLabel="Visit LinkedIn profile (opens in new tab)"
+              />
+            </ScrollReveal>
 
-            <ContactCard
-              icon={<Code className="w-6 h-6 text-theme-accent" />}
-              title={cards.github.title}
-              subtitle={cards.github.subtitle}
-              href="https://github.com/bashdemy"
-              label="github.com/bashdemy"
-              ariaLabel="Visit GitHub profile (opens in new tab)"
-            />
+            <ScrollReveal delayMs={80} className="h-full">
+              <ContactCard
+                icon={<Code className="w-6 h-6 text-theme-accent" />}
+                title={cards.github.title}
+                subtitle={cards.github.subtitle}
+                href="https://github.com/bashdemy"
+                label="github.com/bashdemy"
+                ariaLabel="Visit GitHub profile (opens in new tab)"
+              />
+            </ScrollReveal>
 
-            <ContactCard
-              icon={<Newspaper className="w-6 h-6 text-theme-accent" />}
-              title={cards.substack.title}
-              subtitle={cards.substack.subtitle}
-              href="https://bashdemy.substack.com"
-              label="bashdemy.substack.com"
-              ariaLabel="Visit Substack (opens in new tab)"
-            />
+            <ScrollReveal delayMs={140} className="h-full">
+              <ContactCard
+                icon={<Newspaper className="w-6 h-6 text-theme-accent" />}
+                title={cards.substack.title}
+                subtitle={cards.substack.subtitle}
+                href="https://bashdemy.substack.com"
+                label="bashdemy.substack.com"
+                ariaLabel="Visit Substack (opens in new tab)"
+              />
+            </ScrollReveal>
 
-            <ContactCard
-              icon={<Instagram className="w-6 h-6 text-theme-accent" />}
-              title={cards.instagram.title}
-              subtitle={cards.instagram.subtitle}
-              href="https://instagram.com/bashdemy"
-              label="@bashdemy"
-              ariaLabel="Visit Instagram profile (opens in new tab)"
-            />
+            <ScrollReveal delayMs={200} className="h-full">
+              <ContactCard
+                icon={<Instagram className="w-6 h-6 text-theme-accent" />}
+                title={cards.instagram.title}
+                subtitle={cards.instagram.subtitle}
+                href="https://instagram.com/bashdemy"
+                label="@bashdemy"
+                ariaLabel="Visit Instagram profile (opens in new tab)"
+              />
+            </ScrollReveal>
           </div>
 
-          <div className="mt-8">
+          <ScrollReveal delayMs={260} className="mt-8">
             <ContactCard
               icon={<Star className="w-6 h-6 text-theme-accent" />}
               title={cards.herTechCircle.title}
@@ -68,7 +77,7 @@ const Contact = ({ id, locale }: ContactProps) => {
               label="hertechcircle.org"
               ariaLabel="Visit Her Tech Circle (opens in new tab)"
             />
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

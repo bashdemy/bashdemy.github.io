@@ -1,9 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Card from "@/components/ui/Card";
+import MagneticButton from "@/components/ui/MagneticButton";
 import Tag from "@/components/ui/Tag";
 import ProfileImage from "@/components/ui/ProfileImage";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionIntro from "@/components/ui/SectionIntro";
+import { HoverTextSwap, TextStateSwap } from "@/components/ui/TextStateSwap";
 import { SKILLS_DATA, STRENGTHS_DATA } from "@/constants/about";
 import { LOCALE_COPY, Locale } from "@/constants/locale";
 
@@ -17,7 +21,7 @@ const SkillsSection = ({
   const copy = LOCALE_COPY[locale];
 
   return (
-    <Card className="h-full flex flex-col justify-between">
+    <Card className="organic-shimmer organic-shimmer-subtle h-full flex flex-col justify-between">
       <div>
         <h3 className="text-2xl font-semibold text-theme-primary mb-6 font-heading">
           {copy.about.skillsTitle}
@@ -68,7 +72,7 @@ const AboutContent = ({ locale }: { locale: Locale }) => {
   const strengths = copy.about.strengths || STRENGTHS_DATA;
 
   return (
-    <Card className="h-full flex flex-col justify-between">
+    <Card className="organic-shimmer organic-shimmer-subtle h-full flex flex-col justify-between">
       <div>
         <h3 className="text-2xl font-semibold text-theme-primary mb-6 font-heading">
           {copy.about.cardTitle}
@@ -107,6 +111,18 @@ const AboutContent = ({ locale }: { locale: Locale }) => {
 
 const About = ({ id, locale }: AboutProps) => {
   const copy = LOCALE_COPY[locale];
+  const roleSwaps = copy.about.roleSwaps;
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setRoleIndex(prev => (prev + 1) % roleSwaps.length);
+    }, 4200);
+    return () => window.clearInterval(interval);
+  }, [roleSwaps.length]);
+
+  const activeRole = roleSwaps[roleIndex % roleSwaps.length];
+
   return (
     <section id={id} className="section-padding">
       <div className="container-custom">
@@ -121,32 +137,58 @@ const About = ({ id, locale }: AboutProps) => {
                   align="center"
                   className="mb-6"
                   subtitleClassName="text-sm opacity-80"
+                  shimmerTitle
+                  immediate
                 />
-                <div className="space-y-2">
-                  <p className="text-theme-accent font-semibold text-xl font-heading">
-                    {copy.about.role}
-                  </p>
+                <div className="space-y-2.5">
+                  <div className="flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRoleIndex(prev => (prev + 1) % roleSwaps.length)
+                      }
+                      className="inline-flex items-center gap-2 rounded-full border border-theme-primary/20 bg-white/65 px-4 py-1.5 shadow-2xs backdrop-blur-xs transition hover:border-theme-primary/40 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/40 cursor-pointer"
+                      aria-label={activeRole}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-theme-primary/80 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <TextStateSwap
+                        text={activeRole}
+                        textClassName="shimmer-text-accent font-semibold text-base sm:text-lg font-heading"
+                      />
+                    </button>
+                  </div>
                   <p className="text-sm text-theme-secondary font-body opacity-80">
                     {copy.about.location}
                   </p>
                 </div>
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                  <a
+                  <MagneticButton
+                    as="a"
                     href="#contact"
-                    className="inline-flex min-h-11 items-center justify-center rounded-md bg-theme-primary px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
+                    className="group inline-flex min-h-11 items-center justify-center rounded-md bg-theme-primary px-6 py-3 text-sm font-semibold text-white transition-shadow hover:opacity-95 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
                   >
-                    {copy.about.ctaContact}
-                  </a>
-                  <a
+                    <HoverTextSwap
+                      defaultText={copy.about.ctaContact}
+                      hoverText={copy.about.ctaContactHover}
+                    />
+                  </MagneticButton>
+                  <MagneticButton
+                    as="a"
                     href="#apps"
-                    className="inline-flex min-h-11 items-center justify-center rounded-md border border-theme-primary px-5 py-3 text-sm font-semibold text-theme-primary transition hover:bg-theme-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
+                    className="group inline-flex min-h-11 items-center justify-center rounded-md border border-theme-primary px-6 py-3 text-sm font-semibold text-theme-primary transition-colors hover:bg-theme-accent/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
                   >
-                    {copy.about.ctaExperience}
-                  </a>
+                    <HoverTextSwap
+                      defaultText={copy.about.ctaExperience}
+                      hoverText={copy.about.ctaExperienceHover}
+                    />
+                  </MagneticButton>
                 </div>
               </div>
             </div>
-            <div className="flex h-full items-center justify-center">
+            <div className="flex h-full items-center justify-center py-2">
               <ProfileImage />
             </div>
           </div>
@@ -154,15 +196,15 @@ const About = ({ id, locale }: AboutProps) => {
 
         <div className="space-y-10 sm:space-y-12">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-            <div>
+            <ScrollReveal delayMs={40} className="h-full">
               <AboutContent locale={locale} />
-            </div>
-            <div>
+            </ScrollReveal>
+            <ScrollReveal delayMs={150} className="h-full">
               <SkillsSection
                 locale={locale}
                 professionalIdentity={copy.about.professionalIdentity}
               />
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

@@ -261,6 +261,13 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
+      name: "COSHA:ENERGY",
+      description:
+        "Editorial website and guided booking flow for a bespoke massage and bodywork studio",
+      url: "https://coshaenergy.com/",
+    },
+    {
+      "@type": "WebSite",
       name: "Sonia Kania Photography",
       description: "Photography portfolio and booking website",
       url: "https://soniakania.com",

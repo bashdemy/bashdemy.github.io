@@ -5,10 +5,12 @@ import Navbar from "@/components/Navbar";
 import About from "@/components/About";
 import Apps from "@/components/Apps";
 import Contact from "@/components/Contact";
+import CursorSpotlight from "@/components/CursorSpotlight";
 import Footer from "@/components/Footer";
 import HumanTouch from "@/components/HumanTouch";
 import PersonalProjects from "@/components/PersonalProjects";
 import PetalBackground from "@/components/PetalBackground";
+import SmoothScroll from "@/components/SmoothScroll";
 import { LOCALE_OPTIONS, Locale } from "@/constants/locale";
 
 const LOCALE_STORAGE_KEY = "bashdemy-locale";
@@ -62,6 +64,8 @@ export default function HomePage() {
       </a>
 
       <PetalBackground />
+      <CursorSpotlight />
+      <SmoothScroll />
 
       <Navbar
         activeSection={activeSection}

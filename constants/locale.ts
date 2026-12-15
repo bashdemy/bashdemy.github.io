@@ -45,7 +45,6 @@ export const LOCALE_COPY = {
       strengths: undefined,
       intro: [
         "I’m Bazhena Dementyeva, a Sydney-based senior software engineer working across web, backend, and mobile. Most of my career has been in startups and product teams—figuring out what actually needs to be built and getting it into production cleanly.",
-        "Day to day I work mostly with TypeScript, Node.js, GraphQL, React Native, Go, and PostgreSQL, alongside React, Next.js, Spring Boot, AWS, and GCP.",
         "Outside my day job, I also design and build websites for small businesses, studios, and founders. I care about reliable code, readable systems, and team cultures where people can do good work without performing confidence all day.",
       ],
     },
@@ -200,7 +199,6 @@ export const LOCALE_COPY = {
       ],
       intro: [
         "Я Бажена Дементьева, старший разработчик в Сиднее. Работаю с вебом, бэкендом и мобильными приложениями — в основном в стартапах и продуктовых командах.",
-        "В последние годы чаще всего пишу на TypeScript, Node.js, GraphQL, React Native, Go и PostgreSQL; также работала с React, Next.js, Java Spring Boot, AWS и GCP.",
         "Помимо основной работы, делаю сайты на заказ для небольших студий, проектов и фаундеров. Ценю надежный код, понятные системы и команды, где не нужно постоянно изображать уверенность, чтобы хорошо работать.",
       ],
     },

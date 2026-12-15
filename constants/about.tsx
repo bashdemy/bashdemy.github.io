@@ -30,22 +30,17 @@ export const SKILLS_DATA: Record<string, string[]> = {
 };
 
 export const STRENGTHS_DATA: ReactElement[] = [
-  <>Full-stack delivery across web, backend, and mobile apps</>,
   <>
-    Backend systems with <strong>Node.js</strong>, <strong>Spring Boot</strong>,{" "}
-    <strong>Go</strong>, <strong>GraphQL</strong>, and REST APIs
-  </>,
-  <>
-    Frontend and mobile work in <strong>React</strong>, <strong>Next.js</strong>
-    , and <strong>React Native</strong>
+    Full-stack delivery from rough idea to shipped web, backend, and mobile
+    features
   </>,
   <>
     Comfortable working through messy requirements and shipping practical
     solutions in fast-moving teams
   </>,
   <>
-    Solid <strong>CI/CD</strong>, cloud infrastructure, database design, and
-    production debugging habits
+    Hands-on with cloud infrastructure, database design, and keeping production
+    systems reliable
   </>,
   <>
     Active in Sydney’s women-in-tech community and keen on collaborative,

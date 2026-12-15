@@ -401,7 +401,7 @@ function OrbitalSpiralGallery({
                 maxOffset={6}
                 onClick={() => handleStep(-1)}
                 aria-label={appCopy.prevProject}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/75 text-theme-primary shadow-xs backdrop-blur-xs transition-colors hover:bg-white hover:text-theme-accent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-theme-border/75 bg-white/75 text-theme-primary shadow-2xs backdrop-blur-xs transition-colors hover:border-theme-primary/50 hover:bg-white hover:text-theme-accent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </MagneticButton>
@@ -411,7 +411,7 @@ function OrbitalSpiralGallery({
                 maxOffset={6}
                 onClick={() => setIsPaused(p => !p)}
                 aria-label={isPaused ? appCopy.resumeOrbit : appCopy.pauseOrbit}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/75 text-theme-primary shadow-xs backdrop-blur-xs transition-colors hover:bg-white hover:text-theme-accent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-theme-border/75 bg-white/75 text-theme-primary shadow-2xs backdrop-blur-xs transition-colors hover:border-theme-primary/50 hover:bg-white hover:text-theme-accent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
               >
                 {isPaused ? (
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
@@ -425,7 +425,7 @@ function OrbitalSpiralGallery({
                 maxOffset={6}
                 onClick={() => handleStep(1)}
                 aria-label={appCopy.nextProject}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/75 text-theme-primary shadow-xs backdrop-blur-xs transition-colors hover:bg-white hover:text-theme-accent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-theme-border/75 bg-white/75 text-theme-primary shadow-2xs backdrop-blur-xs transition-colors hover:border-theme-primary/50 hover:bg-white hover:text-theme-accent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </MagneticButton>
@@ -484,7 +484,7 @@ function OrbitalSpiralGallery({
                   href={activeApp.yc.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-7 items-center justify-center rounded-full border border-theme-border bg-theme-background-alt px-2.5 py-0.5 text-xs font-medium font-heading text-theme-primary transition hover:border-theme-primary hover:text-theme-accent"
+                  className="inline-flex items-center justify-center rounded border border-theme-border bg-theme-background-alt px-2 py-0.5 text-[11px] font-medium font-heading text-theme-primary transition hover:border-theme-primary hover:text-theme-accent"
                 >
                   {activeApp.yc.label}
                 </a>
@@ -538,15 +538,13 @@ function OrbitalSpiralGallery({
                 type="button"
                 onClick={() => onSelectTech(tech)}
                 title={`Filter by ${tech}`}
-                className="cursor-pointer transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50 rounded-full"
+                className="cursor-pointer transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50 rounded"
               >
                 <Tag
                   tone={isSelected ? "primary" : "accent"}
                   variant="solid"
-                  className={`px-2.5 py-0.5 rounded-full text-xs shadow-2xs transition-all ${
-                    isSelected
-                      ? "ring-2 ring-theme-primary ring-offset-1 font-bold"
-                      : "hover:opacity-85"
+                  className={`transition-all ${
+                    isSelected ? "font-semibold" : ""
                   }`}
                 >
                   {tech}

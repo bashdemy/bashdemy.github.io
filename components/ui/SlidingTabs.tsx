@@ -16,7 +16,7 @@ interface SlidingTabsProps<T extends string> {
   className?: string;
   pillClassName?: string;
   size?: "sm" | "md";
-  rounded?: "full" | "xl";
+  rounded?: "md" | "lg";
 }
 
 function SlidingTabs<T extends string>({
@@ -27,7 +27,7 @@ function SlidingTabs<T extends string>({
   className = "",
   pillClassName = "",
   size = "md",
-  rounded = "xl",
+  rounded = "lg",
 }: SlidingTabsProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -61,8 +61,8 @@ function SlidingTabs<T extends string>({
     return () => observer.disconnect();
   }, [measure, items]);
 
-  const containerRadius = rounded === "full" ? "rounded-full" : "rounded-xl";
-  const pillRadius = rounded === "full" ? "rounded-full" : "rounded-lg";
+  const containerRadius = rounded === "md" ? "rounded-md" : "rounded-lg";
+  const pillRadius = rounded === "md" ? "rounded-sm" : "rounded-md";
   const btnPadding =
     size === "sm" ? "min-h-9 min-w-10 px-3 py-1" : "px-3 py-1.5";
 

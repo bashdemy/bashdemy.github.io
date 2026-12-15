@@ -38,7 +38,7 @@ const SkillsSection = ({
                     key={skill}
                     tone="accent"
                     variant="solid"
-                    className="px-3 py-1 rounded-full text-sm shadow-xs"
+                    className="px-2.5 py-1 text-xs"
                   >
                     {skill}
                   </Tag>

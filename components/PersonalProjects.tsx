@@ -182,7 +182,7 @@ const PersonalProjects = ({ id, locale }: PersonalProjectsProps) => {
                           key={tag}
                           tone="accent"
                           variant="soft"
-                          className="px-4 py-1 rounded-full text-sm"
+                          className="px-2.5 py-1 text-xs"
                         >
                           {tag}
                         </Tag>

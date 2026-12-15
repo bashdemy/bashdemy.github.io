@@ -99,10 +99,8 @@ const Apps = ({ id, locale }: AppsProps) => {
           <>
             <span>{cat.label}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full transition-colors duration-200 ${
-                isActive
-                  ? "bg-white/25 text-white"
-                  : "bg-theme-border/60 text-theme-muted"
+              className={`text-[11px] tabular-nums transition-opacity duration-200 ${
+                isActive ? "text-white/80" : "text-theme-muted"
               }`}
             >
               {cat.count}
@@ -183,9 +181,9 @@ const Apps = ({ id, locale }: AppsProps) => {
               className="w-full sm:max-w-sm"
             />
 
-            {/* Active Tech Tag Filter Badge */}
+            {/* Active Tech Tag Filter Indicator */}
             {selectedTech && (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-theme-accent/15 border border-theme-accent/30 text-xs font-medium text-theme-primary">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-theme-accent/12 border border-theme-accent/25 text-xs font-medium text-theme-primary">
                 <span>
                   {appCopy.filterBy}:{" "}
                   <strong>
@@ -196,7 +194,7 @@ const Apps = ({ id, locale }: AppsProps) => {
                 <button
                   type="button"
                   onClick={() => setSelectedTech(null)}
-                  className="inline-flex items-center justify-center p-0.5 rounded-full hover:bg-theme-accent/20 text-theme-accent hover:text-theme-primary cursor-pointer"
+                  className="inline-flex items-center justify-center p-0.5 rounded hover:bg-theme-accent/20 text-theme-accent hover:text-theme-primary cursor-pointer"
                   aria-label={appCopy.clearFilter}
                 >
                   <X className="w-3.5 h-3.5" />

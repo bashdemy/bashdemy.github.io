@@ -101,7 +101,7 @@ function ImageAccordionGallery({
                     className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#fbf7f5]/85 via-[#f6ecef]/75 to-[#efe1e6]/90"
                   />
 
-                  <span className="relative z-10 rounded-full border border-theme-primary/20 bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-theme-accent shadow-2xs font-heading">
+                  <span className="relative z-10 text-[11px] font-semibold tabular-nums text-theme-accent/80 font-heading">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
@@ -131,9 +131,6 @@ function ImageAccordionGallery({
                           : "object-cover object-center"
                       }`}
                     />
-                    <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-theme-border/80 bg-[#fffdfc]/92 px-2.5 py-0.5 text-[11px] font-semibold text-theme-accent shadow-xs backdrop-blur-xs font-heading">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                   </div>
 
                   {/* Bottom clean warm-ivory details tray */}
@@ -158,7 +155,7 @@ function ImageAccordionGallery({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={e => e.stopPropagation()}
-                                className="inline-flex min-h-7 items-center rounded-full border border-theme-border bg-theme-background-alt px-2.5 py-0.5 text-xs font-medium text-theme-primary hover:border-theme-primary hover:text-theme-accent font-heading"
+                                className="inline-flex items-center rounded border border-theme-border bg-theme-background-alt px-2 py-0.5 text-[11px] font-medium text-theme-primary hover:border-theme-primary hover:text-theme-accent font-heading"
                               >
                                 {app.yc.label}
                               </a>
@@ -220,15 +217,13 @@ function ImageAccordionGallery({
                                 onSelectTech(tech);
                               }}
                               title={`Filter by ${tech}`}
-                              className="cursor-pointer transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary rounded-full"
+                              className="cursor-pointer transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary rounded"
                             >
                               <Tag
                                 tone={isSelected ? "primary" : "accent"}
                                 variant="solid"
-                                className={`px-2.5 py-0.5 rounded-full text-xs shadow-2xs transition-all ${
-                                  isSelected
-                                    ? "ring-2 ring-theme-primary ring-offset-1 font-bold"
-                                    : "hover:opacity-90"
+                                className={`transition-all ${
+                                  isSelected ? "font-semibold" : ""
                                 }`}
                               >
                                 {tech}

@@ -60,11 +60,11 @@ function StatusBadge({ status, label }: StatusBadgeProps) {
 
   return (
     <span
-      className={`inline-flex min-h-7 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium font-heading ${badge.className} ${
+      className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium font-heading ${badge.className} ${
         hasOrganicShimmer ? "organic-shimmer-badge" : ""
       }`}
     >
-      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+      <Icon className="h-3 w-3" aria-hidden="true" />
       {label || status}
     </span>
   );

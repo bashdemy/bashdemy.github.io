@@ -249,7 +249,7 @@ const Navbar = ({
               onChange={onLocaleChange}
               ariaLabel="Language"
               size="sm"
-              rounded="full"
+              rounded="md"
               className="p-0.5"
             />
           </div>
@@ -293,7 +293,7 @@ const Navbar = ({
               }}
               ariaLabel="Language"
               size="sm"
-              rounded="full"
+              rounded="md"
               className="p-0.5"
             />
           </div>

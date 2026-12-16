@@ -7,7 +7,9 @@ export const SKILLS_DATA: Record<string, string[]> = {
     "React Native",
     "TypeScript",
     "JavaScript",
+    "Vite",
     "Tailwind CSS",
+    "Framer Motion",
   ],
   Backend: [
     "Java Spring Boot",
@@ -18,15 +20,30 @@ export const SKILLS_DATA: Record<string, string[]> = {
     "REST APIs",
     "Microservices",
   ],
-  "Cloud & Delivery": ["AWS", "GCP", "Docker", "GitHub Actions", "CI/CD"],
-  Data: ["PostgreSQL", "MySQL", "MongoDB", "Data Modelling"],
+  "Cloud & Delivery": [
+    "AWS",
+    "GCP",
+    "Cloudflare",
+    "Docker",
+    "GitHub Actions",
+    "CI/CD",
+  ],
+  "Data & AI": [
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Data Modelling",
+    "LangChain",
+    "AI / LLMs",
+  ],
   "Product Engineering": [
     "Mobile Development",
     "Workflow Automation",
     "Platform Development",
+    "SEO",
     "Performance Tuning",
   ],
-  Other: ["Linux", "Bash", "Troubleshooting", "Technical Communication"],
+  Other: ["Linux", "Bash"],
 };
 
 export const STRENGTHS_DATA: ReactElement[] = [

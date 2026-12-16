@@ -52,7 +52,7 @@ const HumanTouch = ({ id, locale }: HumanTouchProps) => {
   return (
     <section id={id} className="section-padding pt-8">
       <div className="container-custom">
-        <div className="mx-auto max-w-4xl border-t border-theme-border/70 pt-10">
+        <div className="mx-auto max-w-4xl">
           <ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-[20rem_1fr] gap-10 md:gap-12 items-center">
               {/* Interactive 3-Card Stack with Hover Fan */}
